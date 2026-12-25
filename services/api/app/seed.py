@@ -11,6 +11,8 @@ Stickers: EC1-DEMO000001 .. EC1-DEMO000010 (unused, ready to activate)
 """
 from __future__ import annotations
 
+import os
+
 from datetime import date, timedelta
 
 from sqlalchemy import func, select
@@ -31,7 +33,7 @@ from .models import (
 )
 from .security import SYSTEM_PRINCIPAL
 
-DEMO_PASSWORD = "demo-pass-2026"
+DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD", "demo-pass-2026")
 DEMO_NOTE = "DEMO seed data - not real"
 
 

@@ -1,22 +1,25 @@
 """Shared helpers for API tests."""
 from __future__ import annotations
 
+import os
 import uuid
 from datetime import datetime, timezone
 
 from sqlalchemy import select
 
 from app import verification
-from app.db import SessionLocal
+from app.db import SessionLocal, set_context
+from app.security import SYSTEM_PRINCIPAL
 from app.models import Collector, Household, Partner, PickupRequest, ScrapYard
 from app.schemas import VerificationEventIn
 
-DEMO_PW = "demo-pass-2026"
+DEMO_PW = os.environ.get("DEMO_PASSWORD", "demo-pass-2026")
 SEEDED: dict = {}
 
 
 def load_seed_ids() -> dict:
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     try:
         yards = db.execute(select(ScrapYard).order_by(ScrapYard.name)).scalars().all()
         partners = db.execute(select(Partner).order_by(Partner.name)).scalars().all()
@@ -189,6 +192,7 @@ def service_code_and_verify(setup: dict, issued_at: datetime, captured_at: datet
                             lat=None, lng=None, ceid=None, items=None, pin_ok=True) -> tuple[dict, dict]:
     """Issue a code and verify it with explicit server times (service level)."""
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     try:
         req = db.get(PickupRequest, setup["request_id"])
         household = db.get(Household, setup["household_id"])

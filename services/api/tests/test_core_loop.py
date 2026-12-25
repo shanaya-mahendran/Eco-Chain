@@ -8,9 +8,10 @@ from datetime import date, datetime, timedelta, timezone
 from sqlalchemy import select
 
 import helpers as h
+from app.security import SYSTEM_PRINCIPAL
 from app import matching, models, points, security, verification
 from app.constants import COLOMBO, DAY_BLOCKING_STATES
-from app.db import SessionLocal
+from app.db import SessionLocal, set_context
 from app.models import Collector, Household, PickupRequest, PointsLedger, QrSticker, Transaction, VerificationCode
 from app.schemas import VerificationEventIn
 
@@ -39,6 +40,7 @@ def test_activation_has_no_pii_and_issues_short_lived_secret(client):
     out = h.activate(client, "EC1-DEMO000001")
     assert len(out["recovery_code"]) >= 12
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     household = db.get(Household, out["household_id"])
     assert out["recovery_code"] not in household.recovery_code_hash
     assert household.redemption_pin_hash != "1234"
@@ -115,6 +117,7 @@ def test_one_open_or_completed_request_per_household_per_day_colombo(client):
     assert third.status_code == 200
     # The database enforces the same rule with a partial unique index.
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     db.add(PickupRequest(household_id=out["household_id"], status="requested", local_date=date.today(),
                          items=[], lat=6.9, lng=79.9))
     try:
@@ -127,6 +130,7 @@ def test_one_open_or_completed_request_per_household_per_day_colombo(client):
     # A credited request also blocks the rest of the day.
     credited_day = date(2026, 6, 1)
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     household = db.get(Household, out["household_id"])
     db.add(PickupRequest(household_id=household.id, status="credited", local_date=credited_day, items=[],
                          lat=household.lat, lng=household.lng))
@@ -166,6 +170,7 @@ def test_matching_offers_nearest_first_and_moves_on_decline_or_timeout(client):
     assert offers(c1) == [] and offers(c3) == [req["id"]] and offers(c2) == []
     # Collector3 times out -> next nearest (collector2).
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     row = db.get(PickupRequest, req["id"])
     row.offer_expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
     db.commit()
@@ -204,6 +209,7 @@ def test_matching_respects_radius_widening_capacity_and_availability(client):
     out2 = h.activate(client, "EC1-DEMO000002", lat=6.9270, lng=79.8715)
     c1_id = h.SEEDED["collectors"]["demo.collector1"]
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     collector = db.get(Collector, c1_id)
     collector.lat, collector.lng = 6.9270, 79.8625  # now about 990 m from household2, beyond 500 m
     db.commit()
@@ -226,6 +232,7 @@ def test_matching_respects_radius_widening_capacity_and_availability(client):
     h.set_available(client, tiny, True)
     # metal bag large = 2 units x 5 kg = 10 kg > 5 kg capacity; collector1 (60 kg) is available again.
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     collector = db.get(Collector, c1_id)
     collector.lat, collector.lng = 6.9270, 79.8650
     db.commit()
@@ -233,6 +240,7 @@ def test_matching_respects_radius_widening_capacity_and_availability(client):
     out3 = h.activate(client, "EC1-DEMO000003", lat=6.9271, lng=79.8612)
     # Bypass the daily rule with a fresh local date by creating the request through the service.
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     req3 = PickupRequest(household_id=out3["household_id"], status="requested", local_date=date(2026, 7, 1),
                          items=[{"waste_type_code": "metal_bag", "bag_size": "large", "bags": 1}],
                          lat=6.9271, lng=79.8612, area_district="Colombo", area_ward="Ward 1")
@@ -259,11 +267,13 @@ def test_acceptance_is_atomic_and_single_winner(client):
     assert h.accept_offer(client, c1, req["id"]).status_code == 200
     assert h.accept_offer(client, c2, req["id"]).status_code == 409
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     row = db.get(PickupRequest, req["id"])
     assert row.assigned_collector_id == h.SEEDED["collectors"]["demo.collector1"]
     db.close()
     # Atomic update: a second session with a stale offer loses the race.
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     req2 = h.make_pickup(client, h.activate(client, "EC1-DEMO000002")["access_token"]).json()
     stale = db.get(PickupRequest, req2["id"])
     assert h.accept_offer(client, c1, req2["id"]).status_code == 200
@@ -287,6 +297,7 @@ def test_accept_after_offer_timeout_reoffers_and_returns_409(client):
     out = h.activate(client, "EC1-DEMO000001")
     req = h.make_pickup(client, out["access_token"]).json()
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     row = db.get(PickupRequest, req["id"])
     row.offer_expires_at = datetime.now(timezone.utc) - timedelta(seconds=5)
     db.commit()
@@ -326,6 +337,7 @@ def test_code_issue_rules_pin_hash_and_signed_qr_claims(client):
         pass
     # The PIN is stored hashed, never in plain text.
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     row = db.get(VerificationCode, code["code_id"])
     assert row.pin_hash != code["pin"] and code["pin"] not in row.pin_hash
     assert row.pin_hash.startswith("pbkdf2_sha256$")
@@ -363,6 +375,7 @@ def test_end_to_end_request_to_credited_points_once(client):
     second = h.verify(client, c1, [h.qr_event(code["qr_token"])]).json()["results"][0]
     assert second["status"] == "rejected" and second["reason"] == "already_credited"
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     ledger = db.execute(select(PointsLedger).where(PointsLedger.household_id == household["household_id"])).scalars().all()
     assert len(ledger) == 1 and ledger[0].points == 50
     txs = db.execute(select(Transaction).where(Transaction.household_id == household["household_id"],
@@ -381,6 +394,7 @@ def test_points_formula_bag_sizes_and_effective_dated_rates(client):
     # Every rate from the specification.
     expected = {"pet_bag": 50, "hdpe_bag": 40, "rigid_bag": 30, "mixed_bag": 20, "glass_bag": 25, "metal_bag": 60, "paper_bag": 15}
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     today = date(2026, 2, 1)
     for code_name, rate in expected.items():
         assert points.get_rate(db, code_name, today).points_per_unit == rate
@@ -399,6 +413,7 @@ def test_points_formula_bag_sizes_and_effective_dated_rates(client):
     assert r.status_code == 200, r.text
     assert r.json()["previous_effective_to"] == "2026-02-28"
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     assert points.get_rate(db, "pet_bag", date(2026, 2, 28)).points_per_unit == 50
     assert points.get_rate(db, "pet_bag", date(2026, 3, 1)).points_per_unit == 80
     _, old_points, _ = points.compute_items(db, [{"waste_type_code": "pet_bag", "bag_size": "medium", "bags": 1}], date(2026, 2, 1))
@@ -407,6 +422,7 @@ def test_points_formula_bag_sizes_and_effective_dated_rates(client):
     db.close()
     # The earlier credited transaction keeps its 170 points.
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     assert points.balance(db, household["household_id"]) == 170
     db.close()
 

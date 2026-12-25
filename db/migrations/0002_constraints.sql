@@ -1,10 +1,11 @@
 -- 0002_constraints.sql — spatial triggers, GiST indexes, uniqueness, 24 h rule, append-only guards.
 
 -- Geography columns are filled from lat/lng by a trigger, so the API stays portable.
-CREATE OR REPLACE FUNCTION set_geography_point() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION set_geography_point() RETURNS trigger LANGUAGE plpgsql
+SET search_path = public, extensions AS $$
 BEGIN
   IF NEW.lat IS NOT NULL AND NEW.lng IS NOT NULL THEN
-    NEW.location := ST_SetSRID(ST_MakePoint(NEW.lng, NEW.lat), 4326)::geography;
+    NEW.location := extensions.ST_SetSRID(extensions.ST_MakePoint(NEW.lng, NEW.lat), 4326)::extensions.geography;
   ELSE
     NEW.location := NULL;
   END IF;
@@ -46,6 +47,12 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_household_request_day
   WHERE status NOT IN ('cancelled','expired','rejected');
 
 -- Rule: a collector cannot verify the same household twice in 24 hours (by capture time).
+-- tstzrange is not IMMUTABLE, so wrap it in an IMMUTABLE function for the GiST exclusion.
+CREATE OR REPLACE FUNCTION verification_window(captured_at timestamptz)
+RETURNS tstzrange LANGUAGE sql IMMUTABLE AS $$
+  SELECT tstzrange(captured_at - interval '24 hours', captured_at)
+$$;
+
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'no_double_verify_24h') THEN
@@ -53,7 +60,7 @@ BEGIN
       EXCLUDE USING gist (
         collector_id WITH =,
         household_id WITH =,
-        tstzrange(captured_at - interval '24 hours', captured_at) WITH &&
+        verification_window(captured_at) WITH &&
       ) WHERE (status IN ('credited','held'));
   END IF;
 END
@@ -79,3 +86,5 @@ DROP TRIGGER IF EXISTS trg_audit_log_append_only ON audit_log;
 CREATE TRIGGER trg_audit_log_append_only
   BEFORE UPDATE OR DELETE ON audit_log
   FOR EACH ROW EXECUTE FUNCTION audit_log_append_only();
+
+INSERT INTO schema_migrations (version) VALUES ('0002') ON CONFLICT (version) DO NOTHING;

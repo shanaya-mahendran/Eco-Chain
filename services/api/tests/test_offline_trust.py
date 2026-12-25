@@ -9,8 +9,9 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 
 import helpers as h
+from app.security import SYSTEM_PRINCIPAL
 from app import points, security, verification
-from app.db import SessionLocal
+from app.db import SessionLocal, set_context
 from app.models import (
     Collector,
     Household,
@@ -57,6 +58,7 @@ def test_code_lifetime_capture_time_and_sync_gap(client):
                                        verified_at=base3 + timedelta(hours=9))
     assert res["status"] == "held" and "sync_gap" in res["reasons"] and res["points"] == 0
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     assert db.get(PickupRequest, s3["request_id"]).status == "held"
     assert points.balance(db, s3["household_id"]) == 0
     assert db.get(Transaction, res["transaction_id"]).status == "held"
@@ -66,6 +68,7 @@ def test_code_lifetime_capture_time_and_sync_gap(client):
     now = datetime.now(timezone.utc)
     future = VerificationEventIn(**h.qr_event("x.y.z", captured_at=now + timedelta(minutes=30)))
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     collector = db.get(Collector, s1["collector_id"])
     res = verification.verify_event(db, collector, future, now=now)
     assert res["status"] == "rejected" and res["reason"] == "capture_in_future"
@@ -97,6 +100,7 @@ def test_pin_is_checked_online_locks_after_five_wrong_tries_and_reissue_works(cl
     ok = h.verify(client, c1, [h.pin_event(fresh["pin"])]).json()["results"][0]
     assert ok["status"] == "credited" and ok["points"] == 50 and ok["balance"] == 50
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     first = db.get(VerificationCode, code["code_id"])
     assert first.locked is True and first.attempts == 5 and first.used_at is None
     db.close()
@@ -114,6 +118,7 @@ def test_collector_cannot_verify_same_household_twice_in_24_hours(client):
 
     # Second visit 2 hours later -> refused by the 24-hour rule (judged by capture time).
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     req2 = _make_request_row(db, setup["household_id"], setup["collector_id"], date(2026, 8, 2))
     db.commit()
     setup2 = dict(setup, request_id=req2.id)
@@ -123,6 +128,7 @@ def test_collector_cannot_verify_same_household_twice_in_24_hours(client):
                                          verified_at=base + timedelta(hours=2, seconds=60))
     assert second["status"] == "rejected" and second["reason"] == "household_24h"
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     assert db.get(PickupRequest, setup2["request_id"]).status == "rejected"
     assert points.balance(db, setup["household_id"]) == 50
     rejected_tx = db.get(Transaction, second["transaction_id"])
@@ -131,6 +137,7 @@ def test_collector_cannot_verify_same_household_twice_in_24_hours(client):
 
     # Third visit 25 hours after the first -> allowed again.
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     req3 = _make_request_row(db, setup["household_id"], setup["collector_id"], date(2026, 8, 4))
     db.commit()
     setup3 = dict(setup, request_id=req3.id)
@@ -231,6 +238,7 @@ def test_fraud_rules_hold_unusual_cases_and_admin_can_reject(client):
     setup4 = h.service_setup(client, "EC1-DEMO000004", "demo.collector1")
     code4 = h.issue_code(client, setup4["household_token"], setup4["request_id"]).json()
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     row = db.get(PickupRequest, setup4["request_id"])
     row.status = "cancelled"
     row.cancelled_at = datetime.now(timezone.utc)
@@ -254,6 +262,7 @@ def test_offline_batch_sync_is_idempotent_and_reports_pending_until_accepted(cli
     setup = h.service_setup(client, "EC1-DEMO000001", "demo.collector1")
     base = datetime.now(timezone.utc).replace(microsecond=0)
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     req = db.get(PickupRequest, setup["request_id"])
     household = db.get(Household, setup["household_id"])
     collector = db.get(Collector, setup["collector_id"])
@@ -285,6 +294,7 @@ def test_offline_batch_sync_is_idempotent_and_reports_pending_until_accepted(cli
 def test_ledger_is_append_only_and_database_constraints_hold(client):
     household, c1, req, code, result, event = h.flow_to_credited(client)
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     entry = db.execute(select(PointsLedger)).scalars().first()
     entry.points = 9999
     with pytest.raises(ValueError):
@@ -309,5 +319,6 @@ def test_ledger_is_append_only_and_database_constraints_hold(client):
     db.close()
     # Session context helper exists for Postgres RLS (no-op on SQLite).
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     db.execute(text("SELECT 1"))
     db.close()

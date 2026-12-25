@@ -104,7 +104,17 @@ def expire_voucher(db, voucher: Voucher, now: datetime, note: str = "Voucher exp
 def redeem_voucher(db, code: str, staff, now: datetime | None = None) -> dict:
     now = now or utcnow()
     normalized = (code or "").strip().upper()
-    voucher = db.execute(select(Voucher).where(Voucher.code == normalized)).scalars().first()
+    # Look up under the system context so a voucher owned by another store is still found
+    # (RLS would otherwise hide it and turn a 403 into a 404).
+    from .db import set_context
+    from .security import SYSTEM_PRINCIPAL
+    prev_principal = db.info.get("principal")
+    set_context(db, SYSTEM_PRINCIPAL)
+    try:
+        voucher = db.execute(select(Voucher).where(Voucher.code == normalized)).scalars().first()
+    finally:
+        if prev_principal is not None:
+            set_context(db, prev_principal)
     if voucher is None:
         raise VoucherError("voucher_not_found", 404, "Check the code and try again.")
     if voucher.partner_id != staff.partner_id:

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from .. import geo, security
 from ..audit import audit
-from ..db import set_context
+from ..db import set_context, set_sticker_code
 from ..deps import get_db
 from ..models import Collector, Household, QrSticker, StaffUser, utcnow
 from ..schemas import ActivationOut, HouseholdLoginIn, LoginIn, StickerActivateIn, TokenOut
@@ -31,6 +31,7 @@ def qr_public_key() -> dict:
 def activate_sticker(body: StickerActivateIn, db: Session = Depends(get_db)):
     set_context(db, PUBLIC_PRINCIPAL)
     code = body.sticker_id.strip().upper()
+    set_sticker_code(db, code)
     sticker = db.execute(select(QrSticker).where(QrSticker.code == code)).scalars().first()
     if sticker is None:
         raise HTTPException(404, "Sticker not found. Check the ID and try again.")
@@ -78,6 +79,7 @@ def household_login(body: HouseholdLoginIn, db: Session = Depends(get_db)):
     """Restore access on a device with the sticker ID and the recovery code given at activation."""
     set_context(db, PUBLIC_PRINCIPAL)
     code = body.sticker_id.strip().upper()
+    set_sticker_code(db, code)
     sticker = db.execute(select(QrSticker).where(QrSticker.code == code)).scalars().first()
     if sticker is None or sticker.status != "active" or not sticker.household_id:
         raise HTTPException(401, "Sticker is not active.")

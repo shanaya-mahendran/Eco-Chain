@@ -1,3 +1,5 @@
+SET search_path = public, extensions;
+
 -- 0003_rls.sql — least-privilege grants and row-level security for the API role eco_api.
 --
 -- The API opens every request as eco_api and sets two transaction-local settings from the
@@ -5,7 +7,7 @@
 -- system | public_flow | kiosk) and app.user_id (the actor id). Policies below decide access.
 -- The owner role (migrations) and superusers bypass RLS; eco_api does not.
 --
--- psql variable :api_password sets the role password (see infra/migrate.sh).
+-- psql variable api_password sets the role password (see infra/migrate.sh).
 
 DO $$
 BEGIN
@@ -101,6 +103,11 @@ CREATE POLICY households_self ON households FOR ALL TO eco_api
 DROP POLICY IF EXISTS households_public_flow ON households;
 CREATE POLICY households_public_flow ON households FOR INSERT TO eco_api
   WITH CHECK (app_role() = 'public_flow');
+DROP POLICY IF EXISTS households_public_flow_select ON households;
+CREATE POLICY households_public_flow_select ON households FOR SELECT TO eco_api
+  USING (app_role() = 'public_flow' AND EXISTS (
+    SELECT 1 FROM qr_stickers s WHERE s.household_id = households.id AND s.status = 'active'
+      AND s.code = current_setting('app.sticker_code', true)));
 DROP POLICY IF EXISTS households_assigned_collector ON households;
 CREATE POLICY households_assigned_collector ON households FOR SELECT TO eco_api
   USING (app_role() = 'collector' AND EXISTS (
@@ -117,7 +124,7 @@ CREATE POLICY stickers_self ON qr_stickers FOR SELECT TO eco_api
   USING (app_role() IN ('household','kiosk') AND household_id = app_user());
 DROP POLICY IF EXISTS stickers_public_flow ON qr_stickers;
 CREATE POLICY stickers_public_flow ON qr_stickers FOR SELECT TO eco_api
-  USING (app_role() = 'public_flow');
+  USING (app_role() = 'public_flow' AND code = current_setting('app.sticker_code', true));
 DROP POLICY IF EXISTS stickers_activate ON qr_stickers;
 CREATE POLICY stickers_activate ON qr_stickers FOR UPDATE TO eco_api
   USING (app_role() = 'public_flow' AND status = 'unused')
@@ -330,3 +337,34 @@ DROP POLICY IF EXISTS push_self ON push_subscriptions;
 CREATE POLICY push_self ON push_subscriptions FOR ALL TO eco_api
   USING (actor_id = app_user() AND app_role() IN ('household','collector'))
   WITH CHECK (actor_id = app_user() AND app_role() IN ('household','collector'));
+
+-- Supabase extension schema / role search_path.
+ALTER ROLE eco_api SET search_path = public, extensions;
+
+-- Lock down the Supabase Data API (anon / authenticated) and PUBLIC.
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated, PUBLIC;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated, PUBLIC;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM anon, authenticated, PUBLIC;
+
+-- Default privileges for future objects.
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated, PUBLIC;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated, PUBLIC;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM anon, authenticated, PUBLIC;
+
+-- Allow eco_api to use PostGIS types and functions in the extensions schema.
+GRANT USAGE ON SCHEMA extensions TO eco_api;
+
+-- Ensure eco_api keeps the access it needs (functions via PUBLIC were revoked above).
+GRANT USAGE ON SCHEMA public TO eco_api;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO eco_api;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO eco_api;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO eco_api;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO eco_api;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO eco_api;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO eco_api;
+
+-- schema_migrations is infrastructure: enable RLS and leave it with no policies (deny by default).
+ALTER TABLE schema_migrations ENABLE ROW LEVEL SECURITY;
+
+INSERT INTO schema_migrations (version) VALUES ('0003') ON CONFLICT (version) DO NOTHING;

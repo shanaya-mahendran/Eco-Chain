@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: ecochain-api
+    runtime: docker
+    dockerfilePath: ./services/api/Dockerfile
+    dockerContext: ./services/api
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_TTL_MINUTES
+        value: "60"
+      - key: QR_PRIVATE_KEY
+        sync: false
+      - key: REPORT_HASH_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SEED_DEMO
+        value: "false"
+      - key: DEMO_PASSWORD
+        sync: false
+
+  - type: worker
+    name: ecochain-worker
+    runtime: docker
+    dockerfilePath: ./services/worker/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: QR_PRIVATE_KEY
+        sync: false
+      - key: REPORT_HASH_SECRET
+        sync: false
+      - key: WORKER_INTERVAL_SECONDS
+        value: "15"
+      - key: SEED_DEMO
+        value: "false"

@@ -8,9 +8,10 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 import helpers as h
+from app.security import SYSTEM_PRINCIPAL
 from app import models, routing, vouchers
 from app.config import config
-from app.db import SessionLocal
+from app.db import SessionLocal, set_context
 from app.models import PointsLedger, Voucher
 from app.seed import DEMO_PASSWORD, seed_demo
 
@@ -268,6 +269,7 @@ def test_vouchers_hold_points_are_single_use_and_accrue_settlement(client):
     # Debit on use: balance stays 50; the hold was released against the debit.
     assert client.get("/api/v1/household/points", headers=h.H(token)).json()["balance"] == 50
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     entries = db.query(PointsLedger).filter(PointsLedger.household_id == household["household_id"]).order_by(PointsLedger.created_at).all()
     assert [(e.entry_type, e.points) for e in entries] == [("credit", 300), ("hold", -250), ("debit", -250), ("release", 250)]
     assert sum(e.points for e in entries) == 50
@@ -299,6 +301,7 @@ def test_expired_voucher_releases_held_points(client):
     assert client.get("/api/v1/household/points", headers=h.H(token)).json()["balance"] == 200
     # Make it expired, as the worker would find it later.
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     row = db.get(Voucher, voucher["id"])
     row.expires_at = datetime.now(timezone.utc) - timedelta(minutes=1)
     db.commit()
@@ -311,6 +314,7 @@ def test_expired_voucher_releases_held_points(client):
     # The worker task also expires active vouchers and releases points.
     v2 = client.post("/api/v1/household/vouchers", json={"partner_id": green, "points_cost": 100}, headers=h.H(token)).json()
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     row = db.get(Voucher, v2["id"])
     row.expires_at = datetime.now(timezone.utc) - timedelta(seconds=5)
     db.commit()
@@ -584,6 +588,7 @@ def test_seed_data_is_clearly_marked_demo(client):
     from sqlalchemy import select
 
     db = SessionLocal()
+    set_context(db, SYSTEM_PRINCIPAL)
     for c in db.execute(select(models.Collector)).scalars().all():
         assert c.display_name.startswith("DEMO") and c.username.startswith("demo.")
     for s in db.execute(select(models.StaffUser)).scalars().all():

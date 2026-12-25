@@ -12,6 +12,7 @@
     "build:collector": "npm run build -w @eco/collector",
     "build:portal": "npm run build -w @eco/portal",
     "build:landing": "npm run build -w @eco/landing",
+    "build:vercel": "node scripts/build-vercel.mjs",
     "dev:household": "npm run dev -w @eco/household -- -p 3000",
     "dev:collector": "npm run dev -w @eco/collector -- -p 3001",
     "dev:portal": "npm run dev -w @eco/portal -- -p 3002",
