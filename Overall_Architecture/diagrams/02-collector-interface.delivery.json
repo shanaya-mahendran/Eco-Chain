@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0ed25340-0712-4c5b-886f-f404a335a39d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\02-collector-interface.architecture.json",
+  "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\02-collector-interface.html",
+  "specification": {
+    "sha256": "5537a307081f4166b1c540e1f22f910913a90ea55154bf4331005119c0307ba5",
+    "bytes": 2570
+  },
+  "artifact": {
+    "sha256": "52a4ed5bce984f33bc5cb6127ad814866ec26bfda531290c124a8ada11310f73",
+    "bytes": 840073
+  }
+}

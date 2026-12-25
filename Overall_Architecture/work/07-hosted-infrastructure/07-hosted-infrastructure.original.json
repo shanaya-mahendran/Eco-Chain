@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain — Hosting, Auth, Maps & Infrastructure",
+    "output": "diagrams/07-hosted-infrastructure.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "pwa", "type": "frontend", "label": "Client PWAs", "sublabel": "household + collector · browser-based", "pos": [40, 260], "size": [220, 70] },
+    { "id": "ws", "type": "messagebus", "label": "WebSocket Push", "sublabel": "no SMS gateway · no WhatsApp", "pos": [40, 400], "size": [200, 70] },
+    { "id": "app", "type": "backend", "label": "FastAPI App", "sublabel": "Supabase host · async", "pos": [380, 230], "size": [200, 90] },
+    { "id": "auth", "type": "security", "label": "Supabase Auth", "sublabel": "collector login · household QR ID", "pos": [380, 50], "size": [200, 70] },
+    { "id": "db", "type": "database", "label": "PostgreSQL + PostGIS", "sublabel": "GiST · ACID · row-level security", "pos": [700, 230], "size": [210, 80] },
+    { "id": "osm", "type": "cloud", "label": "OpenStreetMap + Leaflet", "sublabel": "map tiles · no API key", "pos": [700, 50], "size": [200, 70] },
+    { "id": "qr", "type": "backend", "label": "QR Generation", "sublabel": "Python qrcode · UUID only", "pos": [380, 430], "size": [200, 70] },
+    { "id": "osrm", "type": "cloud", "label": "OSRM", "sublabel": "routing · self-hostable", "pos": [700, 400], "size": [200, 70] }
+  ],
+  "connections": [
+    { "id": "rest", "from": "pwa", "to": "app", "label": "HTTPS · REST" },
+    { "id": "push", "from": "app", "to": "ws", "label": "push notify" },
+    { "id": "sessions", "from": "auth", "to": "app", "label": "auth + RLS" },
+    { "id": "sql", "from": "app", "to": "db", "label": "SQL + spatial" },
+    { "id": "rows", "from": "db", "to": "app", "label": "rows + GiST" },
+    { "id": "tiles", "from": "app", "to": "osm", "label": "map tiles" },
+    { "id": "codes", "from": "app", "to": "qr", "label": "QR / PIN codes" },
+    { "id": "routing", "from": "app", "to": "osrm", "label": "routing" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Near-zero launch cost", "items": ["Supabase free tier: 500 MB DB, 50K MAU, 5 GB egress", "OpenStreetMap + Leaflet with no API limits", "OSRM: open-source routing, no API key", "No SMS gateway: WebSocket push only"] },
+    { "dot": "emerald", "title": "Scaling path", "items": ["Phase 1 MVP: free tier, ~5,000 pickups/month", "Phase 2 Growth: Supabase Pro $25/month, ~50,000 pickups/month", "Phase 3 Scale: self-hosted PostgreSQL + Redis + read replicas, CDN for PWA assets, 500,000+ pickups/month"] },
+    { "dot": "amber", "title": "Identity model", "items": ["Collectors use username/password through Supabase Auth", "Households are identified only by their QR code ID", "Row-level security policies scope every query"] },
+    { "dot": "rose", "title": "Data protection", "items": ["Encryption at rest", "Minimal data collection with anonymized analytics", "QR code loss: new sticker issued and the old code deactivated"] }
+  ]
+}

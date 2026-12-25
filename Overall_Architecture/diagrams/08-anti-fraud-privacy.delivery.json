@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "58458a2d-a29d-482c-9c5c-49c9b54425ee",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\08-anti-fraud-privacy.architecture.json",
+  "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\08-anti-fraud-privacy.html",
+  "specification": {
+    "sha256": "afd96950378d1068b3155cd9fc1a27a03808c8e219ba24498fc0bc6224ff7864",
+    "bytes": 2848
+  },
+  "artifact": {
+    "sha256": "668b40e510585ec9dcebb6ef4c4ab33e7ae7b282d3628a964d1cc5249b7c9e43",
+    "bytes": 841568
+  }
+}

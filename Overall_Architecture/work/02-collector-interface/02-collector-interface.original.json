@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain — Collector Interface System",
+    "output": "diagrams/02-collector-interface.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "collector", "type": "external", "label": "Collector", "sublabel": "existing informal network", "pos": [40, 240], "size": [150, 66] },
+    { "id": "pwa", "type": "frontend", "label": "Collector PWA", "sublabel": "offline-first · < 2 MB", "pos": [270, 240], "size": [170, 66] },
+    { "id": "sw", "type": "frontend", "label": "Service Worker", "sublabel": "cached routes · prices", "pos": [270, 50], "size": [190, 70] },
+    { "id": "ws", "type": "messagebus", "label": "WebSocket Push", "sublabel": "pickup · price board", "pos": [600, 40], "size": [200, 70] },
+    { "id": "api", "type": "backend", "label": "Core Engine", "sublabel": "FastAPI · transactions", "pos": [600, 240], "size": [170, 84] },
+    { "id": "idb", "type": "database", "label": "IndexedDB Queue", "sublabel": "pending verifications", "pos": [270, 450], "size": [190, 70] }
+  ],
+  "connections": [
+    { "id": "uses-pwa", "from": "collector", "to": "pwa" },
+    { "id": "caches", "from": "pwa", "to": "sw", "label": "caches routes" },
+    { "id": "push", "from": "ws", "to": "pwa", "label": "push pickup · prices" },
+    { "id": "notifies", "from": "api", "to": "ws", "label": "notify nearest" },
+    { "id": "verifies", "from": "pwa", "to": "api", "label": "verify + tally" },
+    { "id": "queues", "from": "pwa", "to": "idb", "label": "queue if offline" },
+    { "id": "syncs", "from": "idb", "to": "api", "label": "background sync" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Offline-first behaviour", "items": ["Service worker caches route data, the pricing table, and pending verifications", "IndexedDB stores QR scan results, GPS coordinates, and timestamps", "Background sync uploads when connectivity returns; offline up to 8 hours"] },
+    { "dot": "emerald", "title": "Route-clustered pickups", "items": ["PostGIS proximity search plus k-means route zones", "Daily tally of verified pickups per collector", "Best scrap-yard price within delivery radius"] },
+    { "dot": "amber", "title": "Scanning without an app", "items": ["BarcodeDetector API scans QR in the browser, offline", "PIN entry is the manual fallback", "No native app, no scanner hardware"] },
+    { "dot": "rose", "title": "Performance targets", "items": ["First load under 3 s on 3G", "Total size under 2 MB", "Battery drain under 5% per 4-hour shift"] }
+  ]
+}

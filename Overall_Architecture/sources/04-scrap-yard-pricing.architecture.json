@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain — Scrap Yard B2B Pricing System",
+    "output": "diagrams/04-scrap-yard-pricing.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "yards", "type": "external", "label": "Scrap Yards / Recyclers", "sublabel": "daily spot price post", "pos": [20, 60], "size": [200, 66] },
+    { "id": "portal", "type": "frontend", "label": "Price Portal", "sublabel": "simple web form", "pos": [340, 60], "size": [180, 66] },
+    { "id": "pricing", "type": "backend", "label": "Pricing Engine", "sublabel": "validate · effective date", "pos": [640, 50], "size": [200, 80] },
+    { "id": "prices", "type": "database", "label": "daily_prices", "sublabel": "yard × material × date", "pos": [640, 250], "size": [200, 70] },
+    { "id": "cpwa", "type": "frontend", "label": "Collector PWA", "sublabel": "price board + radius search", "pos": [640, 430], "size": [200, 70] }
+  ],
+  "connections": [
+    { "id": "posts", "from": "yards", "to": "portal", "label": "posts prices" },
+    { "id": "bids", "from": "portal", "to": "pricing", "label": "daily bids" },
+    { "id": "upsert", "from": "pricing", "to": "prices", "label": "upsert" },
+    { "id": "board", "from": "prices", "to": "cpwa", "label": "price board" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Hyper-local free market", "items": ["Yards broadcast daily spot prices per material", "Example: PET Rs. 45/kg, HDPE Rs. 38/kg", "Collectors choose where to sell instead of accepting a fixed rate"] },
+    { "dot": "emerald", "title": "Best price in delivery radius", "items": ["Collector PWA queries the best price within its route radius", "PostGIS distance calculation over daily_prices", "Hyper-local, transparent, and updated daily"] },
+    { "dot": "amber", "title": "Platform economics", "items": ["2–5% brokerage commission per transaction", "Later phases: recycler portal with supply forecasting and order management", "One shared daily_prices table keeps collector and yard views consistent"] }
+  ]
+}

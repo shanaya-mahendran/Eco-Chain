@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* EcoChain landing tokens. Colours come from the brand brief. Font sizes, spacing and radii
+   come from the landing-page-design skill (Tailwind default scales). */
+@theme {
+  --color-primary: #0A6043;
+  --color-soft: #CCE5C6;
+  --color-canvas: #FAFBF5;
+  --color-card: #FFFFFF;
+  --color-ink: #14281F;
+  --color-muted: #55655C;
+  --color-line: #DCEDD7;
+
+  --font-sans: 'Manrope', 'Noto Sans Sinhala', 'Noto Sans Tamil', ui-sans-serif, system-ui, sans-serif;
+
+  --container-hero: 680px;
+  --container-page: 1120px;
+
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  ::selection {
+    background: #CCE5C6;
+    color: #14281F;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Named text styles. Each class is the only place its size and weight are set. */
+  .heading-1 { @apply text-6xl leading-none font-semibold tracking-tight; text-wrap: balance; }
+  .heading-2 { @apply text-5xl leading-none font-semibold tracking-tight; text-wrap: balance; }
+  .heading-3 { @apply text-4xl leading-10 font-semibold tracking-tight; text-wrap: balance; }
+  .heading-4 { @apply text-3xl leading-9 font-semibold tracking-tight; text-wrap: balance; }
+  .heading-5 { @apply text-2xl leading-8 font-semibold tracking-tight; text-wrap: balance; }
+  .heading-6 { @apply text-xl leading-7 font-semibold tracking-tight; text-wrap: balance; }
+
+  .title-1 { @apply text-xl leading-7 font-medium; }
+  .title-2 { @apply text-lg leading-7 font-medium; }
+  .title-3 { @apply text-base leading-6 font-medium; }
+  .title-4 { @apply text-sm leading-5 font-medium; }
+  .title-5 { @apply text-xs leading-4 font-medium; }
+
+  .body-1 { @apply text-base leading-6 font-semibold; text-wrap: pretty; }
+  .body-2 { @apply text-base leading-6 font-medium; text-wrap: pretty; }
+  .body-3 { @apply text-base leading-6 font-normal; text-wrap: pretty; }
+  .body-4 { @apply text-sm leading-5 font-semibold; text-wrap: pretty; }
+  .body-5 { @apply text-sm leading-5 font-medium; text-wrap: pretty; }
+  .body-6 { @apply text-sm leading-5 font-normal; text-wrap: pretty; }
+
+  .button-lg { @apply text-lg leading-7 font-semibold; }
+  .button-md { @apply text-base leading-6 font-semibold; }
+  .button-sm { @apply text-sm leading-5 font-semibold; }
+  .button-xsm { @apply text-xs leading-4 font-semibold; }
+
+  .caption-1 { @apply text-sm leading-5 font-medium; }
+  .caption-2 { @apply text-sm leading-5 font-normal; }
+  .caption-3 { @apply text-xs leading-4 font-semibold; }
+  .caption-4 { @apply text-xs leading-4 font-medium; }
+  .caption-5 { @apply text-xs leading-4 font-normal; }
+}
+
+/* Responsive steps of the same named styles, used where a heading drops one step on small screens. */
+@media (min-width: 768px) {
+  .md\:heading-1 { @apply text-6xl leading-none font-semibold tracking-tight; text-wrap: balance; }
+  .md\:heading-2 { @apply text-5xl leading-none font-semibold tracking-tight; text-wrap: balance; }
+  .md\:heading-3 { @apply text-4xl leading-10 font-semibold tracking-tight; text-wrap: balance; }
+  .md\:heading-4 { @apply text-3xl leading-9 font-semibold tracking-tight; text-wrap: balance; }
+}
+
+/* Hero heading is the only gradient on the page: left to right, on text only.
+   Light theme colours, mapped to the brand text colours (#14281F -> #55655C). */
+.hero-gradient {
+  background-image: linear-gradient(90deg, #14281F 0%, #55655C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll reveal: rise 32px and fade in once, on the base curve. */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 700ms var(--ease-base), transform 700ms var(--ease-base);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tagline reveal: each word goes from muted to full colour as it crosses the trigger line. */
+.tagline-word {
+  color: rgb(20 40 31 / 0.28);
+  transition: color 500ms var(--ease-base);
+}
+.tagline-word.is-active {
+  color: #14281F;
+}
+
+/* Mobile menu link entrance: move up 24px and fade in, staggered in JS. */
+.menu-link {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 500ms var(--ease-base), transform 500ms var(--ease-base);
+}
+.menu-open .menu-link {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tagline-word {
+    color: #14281F;
+    transition: none;
+  }
+  .menu-link {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

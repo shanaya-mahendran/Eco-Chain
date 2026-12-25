@@ -1,0 +1,32 @@
+{
+  "name": "ecochain",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @eco/household && npm run build -w @eco/collector && npm run build -w @eco/portal && npm run build -w @eco/landing",
+    "build:household": "npm run build -w @eco/household",
+    "build:collector": "npm run build -w @eco/collector",
+    "build:portal": "npm run build -w @eco/portal",
+    "build:landing": "npm run build -w @eco/landing",
+    "dev:household": "npm run dev -w @eco/household -- -p 3000",
+    "dev:collector": "npm run dev -w @eco/collector -- -p 3001",
+    "dev:portal": "npm run dev -w @eco/portal -- -p 3002",
+    "dev:landing": "npm run dev -w @eco/landing -- -p 3003",
+    "check:bundle": "node scripts/check-bundle-size.mjs",
+    "gen:types": "openapi-typescript packages/api-client/openapi.json -o packages/api-client/src/schema.d.ts",
+    "typecheck": "npm run typecheck -w @eco/household && npm run typecheck -w @eco/collector && npm run typecheck -w @eco/portal && npm run typecheck -w @eco/landing"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.14",
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "openapi-typescript": "^7.6.0",
+    "typescript": "^5.7.0"
+  }
+}

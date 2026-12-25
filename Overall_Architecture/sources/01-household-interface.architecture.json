@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain — Household Interface System",
+    "output": "diagrams/01-household-interface.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "household", "type": "external", "label": "Household", "sublabel": "smartphone or feature phone", "pos": [40, 220], "size": [150, 66] },
+    { "id": "pwa", "type": "frontend", "label": "Household PWA", "sublabel": "Next.js · < 1 MB · offline logging", "pos": [300, 220], "size": [170, 66] },
+    { "id": "api", "type": "backend", "label": "Core Engine API", "sublabel": "FastAPI pickup requests", "pos": [590, 210], "size": [180, 84] },
+    { "id": "collector", "type": "external", "label": "Collector", "sublabel": "scans code at pickup", "pos": [950, 220], "size": [160, 70] },
+    { "id": "qr", "type": "backend", "label": "QR / PIN Service", "sublabel": "minted UUID · 15-min expiry", "pos": [590, 50], "size": [180, 70] },
+    { "id": "ledger", "type": "database", "label": "Points Ledger", "sublabel": "balance per QR code ID", "pos": [590, 410], "size": [180, 70] }
+  ],
+  "connections": [
+    { "id": "opens-pwa", "from": "household", "to": "pwa", "label": "opens" },
+    { "id": "logs-waste", "from": "pwa", "to": "api", "label": "logs waste" },
+    { "id": "issue-code", "from": "api", "to": "qr", "label": "issue" },
+    { "id": "shows-code", "from": "qr", "to": "pwa", "label": "one-time QR / PIN" },
+    { "id": "credits", "from": "api", "to": "ledger", "label": "credit points" },
+    { "id": "verifies", "from": "collector", "to": "api", "label": "scan + GPS verify" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Volume presets instead of scales", "items": ["Rice Bag ≈ 3 kg PET · 10 Bottles ≈ 0.4 kg", "Grocery Bag ≈ 1 kg · Mixed Bag ≈ 2 kg", "Visual verification by the collector replaces hardware"] },
+    { "dot": "emerald", "title": "No-smartphone path", "items": ["Static QR sticker on the recyclable bag", "Collector scans it on scheduled rounds and points are credited automatically", "Community kiosks and partner stores redeem points"] },
+    { "dot": "amber", "title": "Points and redemption", "items": ["Balance is shown in the PWA against the household's QR code ID", "500 points generate a 5-digit voucher code", "Partner store staff redeem the code through the partner portal"] },
+    { "dot": "rose", "title": "Privacy by construction", "items": ["No phone number, email, or personal identifier is stored", "QR encodes only a random UUID", "One-time codes expire in 15 minutes; one pickup is allowed per household per day"] }
+  ]
+}

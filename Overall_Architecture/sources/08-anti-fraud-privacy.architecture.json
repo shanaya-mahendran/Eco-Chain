@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain — Anti-Fraud & Privacy System",
+    "output": "diagrams/08-anti-fraud-privacy.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "submission", "type": "backend", "label": "Verification Request", "sublabel": "collector QR scan or PIN", "pos": [20, 200], "size": [220, 70] },
+    { "id": "gate", "type": "security", "label": "Code Gate", "sublabel": "valid · one-time · under 15 min", "pos": [340, 190], "size": [200, 90] },
+    { "id": "rules", "type": "security", "label": "Limit Rules", "sublabel": "one pickup/day · no 24h repeat", "pos": [340, 30], "size": [220, 70] },
+    { "id": "gps", "type": "security", "label": "GPS Check", "sublabel": "collector location at scan", "pos": [640, 190], "size": [190, 80] },
+    { "id": "record", "type": "database", "label": "Transaction Record", "sublabel": "ledger + chain of custody", "pos": [900, 190], "size": [190, 80] },
+    { "id": "audit", "type": "security", "label": "Random Spot-Checks", "sublabel": "auditor + photo evidence", "pos": [640, 340], "size": [210, 80] },
+    { "id": "anon", "type": "security", "label": "Anonymizer", "sublabel": "strip household identity", "pos": [900, 360], "size": [200, 80] },
+    { "id": "analytics", "type": "database", "label": "EPR & Municipal Analytics", "sublabel": "anonymized data only", "pos": [900, 540], "size": [210, 70] }
+  ],
+  "connections": [
+    { "id": "verifies", "from": "submission", "to": "gate", "label": "verifies" },
+    { "id": "limits", "from": "rules", "to": "gate", "label": "limits" },
+    { "id": "location", "from": "gate", "to": "gps", "label": "location" },
+    { "id": "writes", "from": "gps", "to": "record", "label": "writes" },
+    { "id": "samples", "from": "gps", "to": "audit", "label": "samples" },
+    { "id": "strips", "from": "record", "to": "anon", "label": "strip PII" },
+    { "id": "aggregates", "from": "anon", "to": "analytics", "label": "aggregates" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Fraud controls", "items": ["One-time QR/PIN expires in 15 minutes", "One pickup request per household per day", "Collector cannot verify the same household twice in 24 hours", "GPS-stamped verification, random auditor spot-checks, optional photo"] },
+    { "dot": "emerald", "title": "Privacy controls", "items": ["No household phone numbers, emails, or personal identifiers", "Household locations anonymized for analytics", "Households consent only to sale of anonymized data", "Encryption at rest and row-level security policies"] },
+    { "dot": "cyan", "title": "Why it matters", "items": ["Trust in verification is what brands and municipalities buy", "Anonymized recovery totals back every EPR report", "QR code loss is recoverable: new sticker, old code deactivated"] }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\07-hosted-infrastructure.architecture.json",
+    "sha256": "7bda62aa669aadc514ac5a824f6305efa39d915061ac44fbd9631acd9188e206",
+    "bytes": 3043
+  },
+  "artifact": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\07-hosted-infrastructure.html",
+    "sha256": "e779e22c0447b579f850e1ef42abab98a40e3a494df4d89b9d709a855b82e66e",
+    "bytes": 844986
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\07-hosted-infrastructure\\07-hosted-infrastructure.finalize.json",
+    "summaryReceipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\07-hosted-infrastructure\\07-hosted-infrastructure.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\07-hosted-infrastructure\\07-hosted-infrastructure.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-27T19:55:12.164Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 25607,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 1,
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "sql",
+            "from": "app",
+            "to": "db",
+            "label": "SQL + spatial",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "routing",
+            "from": "app",
+            "to": "osrm",
+            "label": "routing",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "point": [
+            640,
+            344
+          ],
+          "sharedNode": "app"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "sql",
+            "from": "app",
+            "to": "db",
+            "label": "SQL + spatial",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "bends": 3,
+          "stretch": 1.193
+        },
+        {
+          "relationship": {
+            "id": "rows",
+            "from": "db",
+            "to": "app",
+            "label": "rows + GiST",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 4,
+          "stretch": 1.256
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "app → db and app → osrm cross next to app: move node db or osrm so the two reach app from different sides (for example one level with it, one directly above or below it).",
+      "app → db needs 3 bends: move node app or db so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "db → app needs 4 bends: move node db or app so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

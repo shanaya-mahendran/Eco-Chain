@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    name: API tests and OpenAPI drift
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install Python and dependencies
+        run: uv sync
+      - name: Run rule tests (SQLite compatibility mode)
+        run: uv run python -m pytest tests -q
+      - name: Check exported OpenAPI matches the API
+        run: uv run python ../../scripts/export_openapi.py --check
+
+  web:
+    name: Typecheck, build and bundle budgets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install workspaces
+        run: npm ci
+      - name: Check generated API types are current
+        run: |
+          npx openapi-typescript packages/api-client/openapi.json -o packages/api-client/src/schema.d.ts
+          git diff --exit-code packages/api-client/src/schema.d.ts
+      - name: Typecheck apps
+        run: npm run typecheck
+      - name: Build static exports
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Check bundle budgets (household < 1 MB, collector < 2 MB)
+        run: npm run check:bundle

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain — EPR Compliance & Analytics System",
+    "output": "diagrams/05-epr-analytics.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "tx", "type": "database", "label": "Verified Transactions", "sublabel": "GPS + material + district", "pos": [10, 60], "size": [210, 70] },
+    { "id": "anon", "type": "security", "label": "Anonymizer", "sublabel": "strip household identity", "pos": [350, 60], "size": [190, 70] },
+    { "id": "agg", "type": "backend", "label": "Analytics API", "sublabel": "material · district · period", "pos": [640, 55], "size": [230, 80] },
+    { "id": "store", "type": "database", "label": "Aggregate Store", "sublabel": "anonymized recovery totals", "pos": [640, 300], "size": [230, 70] },
+    { "id": "dash", "type": "frontend", "label": "EPR Dashboard", "sublabel": "verified recovery views", "pos": [320, 300], "size": [190, 80] },
+    { "id": "brands", "type": "external", "label": "Brands & Municipalities", "sublabel": "EPR + civic buyers", "pos": [10, 300], "size": [190, 70] }
+  ],
+  "connections": [
+    { "id": "records", "from": "tx", "to": "anon", "label": "records" },
+    { "id": "aggregate", "from": "anon", "to": "agg", "label": "aggregate" },
+    { "id": "publishes", "from": "agg", "to": "store", "label": "publishes aggregates" },
+    { "id": "reports", "from": "store", "to": "dash", "label": "recovery totals" },
+    { "id": "audit", "from": "dash", "to": "brands", "label": "audit exports" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "What buyers get", "items": ["Verified recovery totals by material type", "Geographic distribution by district", "Chain-of-custody verification rate and GPS-verification percentage", "Audit-report download and review-call scheduling"] },
+    { "dot": "emerald", "title": "Municipal view", "items": ["Dump heatmaps from verified spatial points", "Collection-gap analysis for councils", "Same anonymized aggregate pipeline"] },
+    { "dot": "amber", "title": "The revenue product", "items": ["$0.50–$2.00 per verified transaction record", "Sri Lanka EPR data market estimated at $5–10M annually", "Primary revenue stream of the platform"] },
+    { "dot": "rose", "title": "Privacy guarantee", "items": ["Household locations are anonymized before aggregation", "No personal identifiers reach the dashboards", "Households consent only to anonymized data use"] }
+  ]
+}

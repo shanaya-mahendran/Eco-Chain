@@ -1,0 +1,604 @@
+
+===== PAGE 1 =====
+IEEE SIGHT   SDG SPRINTS 2026 
+PROBLEM VALIDATION PHASE 
+1.  Team & Problem Statement Information 
+Team Name 
+ LegacyAurora 
+SDG Sprint Version 
+ V.2 
+Submission No 
+ 3 
+Problem Statement ID(s) 
+Selected for the submission 
+ 12.1 &12.1 
+Team Leader’s Name 
+Shanaya 
+Mahendran 
+SDG(s) Addressed 
+ SDG 8, SDG 11, 
+SDG 12, SDG 13 
+Team Leader’s NIC 
+ 200584502977 
+Date of Submission 
+ 9th October 2026 
+2.  Problem Statement & Context 
+Problem Statement #12.1 states: “Poor enforcement and lack of recycling infrastructure result in large volumes 
+of unmanaged plastic waste.” 
+Problem Statement #12.2 states: “Limited awareness and weak policies encourage wasteful consumption 
+patterns and inefficient resource use.” 
+In our own words, the core problem is that Sri Lanka’s plastic waste management system is fundamentally 
+broken: plastic consumption is rising rapidly, recycling rates remain extremely low, and the existing informal 
+collection network operates without digital traceability, market transparency, or regulatory support. Households 
+lack convenient, privacy-preserving incentives to sort and schedule pickups. Informal collectors who already 
+handle most recyclable waste, wander randomly, earn low yields per kilometre, and cannot access fair market 
+prices. Scrap yards and recyclers operate below capacity because feedstock is unpredictable. Brands that place 
+plastic on the market cannot prove recovery rates to regulators. The result is an escalating environmental and 
+public health crisis: plastic leaks into waterways, is burned in the open, or accumulates in landfills and dumpsites  
+2.2 Context: Where, Who, and Scale 
+Where it occurs: The problem is national in scope. Sri Lanka generates approximately 1.6 million metric 
+tonnes of plastic waste annually, with about 250,000 tonnes of plastic entering the waste stream each 
+year. Only around 11% of plastic in mixed waste is actually recycled; more conservative estimates place the 
+recycling rate at just 4% (ibid.). The Kelani River alone releases more than 6,000 metric tonnes of plastic 
+into the sea each year (ibid.). A 2017 material flow analysis warned that plastic consumption was growing by 
+about 16% annually, with recycling efficiency at only 3% and collection efficiency around one-third (Material Flow 
+Analysis, 2017) 
+Who is affected: The primary stakeholders are: 
+• 
+Households   especially low- and middle-income households that lack convenient, incentivised recycling 
+options and are discouraged by privacy-invasive apps. 
+• 
+Informal waste collectors   thousands of independent collectors who already manage most recyclable 
+waste but operate with low margins and inefficient routes. Research with the Dehiwala-Mt. Lavinia 
+Municipal Council (DMMC) identified 34 informal solid waste traders in DMMC wards alone, who 
+“manage most of the recyclable waste generated in the municipality” (DMMC Research, as cited in 
+EcoChain Lanka Project Proposal, 2025, p. 3). 
+• 
+Scrap yards and recyclers   operate below capacity due to unpredictable, unsorted feedstock. 
+• 
+Corporate brands   face an imminent Extended Producer Responsibility (EPR) compliance requirement 
+under amendments to the National Environmental Act, and currently lack auditable proof of recovery 
+(Centre for Environmental Justice. 
+
+
+===== PAGE 2 =====
+• 
+Municipal councils and the Central Environmental Authority (CEA) lack visibility on dump heatmaps, 
+illegal burning, and collection gaps. 
+Approximate scale: The crisis affects all 25 districts. The CEA maintains a registry of licensed recyclable 
+material collectors covering PET, HDPE, LDPE, PP, PVC, PS, ABS, iron, aluminium, copper, brass, tin, paper, 
+glass, and coconut shells (CEA)The informal sector is already mobile, equipped with vehicles, and trusted in 
+communities. Yet this network remains digitally invisible and economically under-optimised. 
+2.3 Digital Readiness and Regulatory Opportunity 
+Sri Lanka is digitally ready for a mobile-first solution: 29.3 million cellular mobile connections (127% of 
+population), 80.6% smartphone usage in 2025, 72% digital literacy, 12.4 million internet users, and 53.6% 
+online penetration (DataReportal, 2025. At the same time, the National Environmental Act is being amended to 
+formally integrate Extended Producer Responsibility (EPR), creating an urgent, quantifiable market need for 
+auditable recovery data (Government of Sri Lanka) 
+ 
+ 
+
+
+===== PAGE 3 =====
+3.  Feasibility & Validation Approach Declaration 
+Validation Approach 
+Feasible for Our 
+Problem? (Yes/No) 
+Method(s) Used / Planned 
+Direct field visit / physical 
+observation 
+No (not yet conducted)   
+Planned: Yes 
+Not conducted at this stage. Planned for 
+Checkpoint 5 (Prototype Development). Currently 
+substituted with analysis of published 
+environmental reports, municipal council case 
+studies, and news investigations. 
+In-person interviews with 
+affected community 
+No (not yet conducted)   
+Planned: Yes 
+Not conducted at this stage. Planned for later 
+stages. Substituted with published testimonies and 
+field reports from the International Labour 
+Organization (ILO), UNDP, and academic case 
+studies on Sri Lanka's informal waste sector. 
+Structured surveys (in-
+person or online) 
+No (not yet conducted)  
+Planned: Yes 
+Not conducted at this stage. Planned for later 
+stages. Substituted with analysis of national survey 
+data, including the Department of Census and 
+Statistics (DCS) Computer Literacy Statistics 2025 
+and DataReportal digital readiness indicators. 
+Remote / phone / video 
+interviews 
+No 
+Not conducted. No remote or phone interviews 
+have been carried out at this stage. 
+Consultation with domain 
+experts, NGOs, or field 
+officers 
+No 
+Not conducted. No direct consultation with domain 
+experts, NGOs, or field officers has taken place at 
+this stage. Statements from the Centre for 
+Environmental Justice and DMMC officials were 
+accessed only through published documents, not 
+through direct engagement. 
+Secondary data 
+(govt./NGO/UN reports, 
+published datasets, 
+research papers) 
+Yes 
+Used extensively. Sources include the Central 
+Environmental Authority (CEA) licensed collector 
+registry, the 2017 Material Flow Analysis of plastic 
+waste in Sri Lanka, the National Environmental Act 
+amendment documentation, UNDP and ILO reports 
+on the informal waste sector, Department of Census 
+and Statistics publications, DataReportal digital 
+statistics, and peer-reviewed journal articles. 
+Media, news, and open-
+source data analysis 
+Yes 
+Used extensively. Analysis of 2025 news reports 
+from Daily Mirror, The Morning, and Island.lk for 
+current statistics and policy updates on plastic 
+pollution, Kelani River plastic leakage, and EPR 
+debates. 
+Other (specify) 
+  
+N/A 
+ 
+  
+  
+ 
+ 
+
+
+===== PAGE 4 =====
+4.  Root Cause Analysis 
+We applied the 5-Whys method to move beyond symptoms. 
+Symptom: Sri Lanka generates 1.6 million tonnes of plastic waste annually, but only 4–11% is recycled; the majority is 
+burned, dumped, or leaked into waterways . 
+Why 1: Why is so little plastic recycled? 
+Because there is no digital chain-of-custody from household to recycler. Collection is inefficient, and recyclers cannot 
+access predictable, pre-sorted feedstock . 
+Why 2: Why is there no chain-of-custody? 
+Because the informal sector which handles most recyclable waste operates without digital tools, route optimisation, or 
+transparent pricing. Collectors wander randomly, reducing yield per kilometre (ibid.). 
+Why 3: Why does the informal sector lack these tools? 
+Because no platform has been built to serve them. Existing solutions like ChakraSuthra’s Trash2Cash rely on dedicated 
+corporate fleets, reverse vending machines, and native apps limited to affluent urban zones such as Colombo 02–08, 
+Dehiwala, and Maharagama (EcoChain Lanka Project Proposal, 2025, p. 4). 
+Why 4: Why have existing solutions not scaled? 
+Because they require heavy capital expenditure (machines, fleets), collect personal data, and depend on smartphone app 
+downloads barriers that exclude most households and collectors. There is also no regulatory pressure to force scale. 
+Why 5: Why is there no regulatory pressure? 
+Because EPR has not yet been enforced. Brands have not been mandated to prove recovery rates, so there is no market for 
+auditable recovery data. The Centre for Environmental Justice has explicitly called for EPR implementation without delay, 
+stating that multinational corporations are trying to water down EPR by calling it consumer responsibility (Centre for 
+Environmental Justice. 
+Root Cause Summary: The root cause is a broken feedback loop and missing market infrastructure: no digital traceability, 
+no incentives for households, no route optimisation for collectors, no transparent pricing for scrap yards, and no EPR 
+enforcement. The informal sector is an underutilised asset already mobile, trusted, and effective but it remains 
+disconnected from the digital economy and from regulatory compliance mechanisms. 
+  
+ 
+ 
+
+
+===== PAGE 5 =====
+5.  Stakeholder Mapping 
+Stakeholder Group 
+Direct or Proxy 
+Input? 
+How They Are Affected 
+Input Captured / Source 
+Households 
+Proxy / Direct 
+(partial) 
+Lack convenient sorting and 
+pickup mechanisms; privacy 
+concerns with existing apps; no 
+tangible rewards. 
+DMMC research; 
+Informal waste 
+collectors 
+Direct (partial) 
+Wander randomly; low yield 
+per kilometre; fuel costs 
+consume income; no access to 
+best prices. 
+DMMC executive official and 
+elected member quotes  
+Scrap yards / recyclers 
+Proxy 
+Operate below capacity due to 
+unpredictable, unsorted 
+feedstock; opaque pricing. 
+CEA registry;  
+Corporate brands 
+(Coca-Cola, Nestlé, 
+Unilever, etc.) 
+Proxy 
+Face EPR compliance 
+requirements; need auditable 
+proof of recovery. 
+Centre for Environmental Justice 
+statements; National Environmental 
+Act amendment  
+Municipal councils 
+(e.g., DMMC) 
+Direct (partial) 
+Would spend additional funds 
+without informal sector; lack 
+waste visibility and dump 
+heatmaps. 
+DMMC executive official quote  
+Central 
+Environmental 
+Authority (CEA) 
+Direct (registry) 
+Maintains licensed collector 
+registry; needs compliance 
+reporting and data. 
+CEA registry  
+Retail partners 
+(Cargills, Keells, 
+Arpico, local shops) 
+Proxy 
+Seek foot traffic and customer 
+loyalty; can fund points 
+redemption. 
+ 
+Communities living 
+near waterways and 
+dumpsites 
+Proxy 
+Bear health and environmental 
+hazards from plastic leakage 
+and open burning. 
+Kelani River plastic leakage data  
+ 
+ 
+ 
+
+
+===== PAGE 6 =====
+6.  Evidence & Data Summary 
+Source / Reference 
+Type (Primary 
+/ Secondary) 
+Method Used 
+Key Data Point / Finding 
+Relevance to 
+Problem 
+, p. 2 
+Secondary 
+Desk review of 
+national waste 
+data 
+Sri Lanka generates ~1.6 
+million metric tonnes of 
+plastic waste annually; only 
+~11% of mixed plastic 
+recycled; conservative 
+estimate 4% 
+Establishes scale of 
+plastic waste crisis 
+Material Flow Analysis 
+(2017), as cited in  
+Secondary 
+Material flow 
+analysis 
+Plastic consumption growing 
+~16% annually; recycling 
+efficiency 3%; collection 
+efficiency ~1/3 
+Confirms long-
+standing systemic 
+failure 
+Kelani River plastic 
+leakage data, as cited in  
+Secondary 
+Environmental 
+monitoring 
+>6,000 metric tonnes of 
+plastic enter sea from Kelani 
+River annually 
+Demonstrates 
+environmental 
+urgency 
+DMMC informal sector 
+research, as cited in , p. 
+3 
+Primary (partial) 
+Field mapping / 
+interviews 
+34 informal solid waste 
+traders in DMMC wards; 
+they manage most 
+recyclable waste; save 
+council millions 
+Validates informal 
+sector as 
+underutilised asset 
+DMMC executive 
+official quote, as cited 
+in , p. 3 
+Primary 
+Interview 
+“If not for them, the DMMC 
+would have to spend 
+additional funds to manage 
+recyclable waste… they are 
+actually saving millions for 
+us each month.” 
+Provides 
+stakeholder voice 
+on informal sector 
+value 
+DMMC elected member 
+quote, as cited in , p. 3 
+Primary 
+Interview 
+“They manage almost all of 
+the recyclable waste… If 
+they stop waste collection, 
+not just the DMMC, but all 
+the councils will face a huge 
+issue.” 
+Confirms 
+dependence on 
+informal collectors 
+CEA registry, as cited in  
+Secondary 
+Government 
+registry review 
+Licensed collectors cover 
+PET, HDPE, LDPE, PP, PVC, 
+PS, ABS, iron, aluminium, 
+copper, brass, tin, paper, 
+glass, coconut shells 
+Provides ready 
+database for 
+platform 
+onboarding 
+Centre for 
+Environmental Justice, 
+as cited in  
+Secondary 
+NGO statement 
+Calls for EPR 
+implementation without 
+delay; accuses 
+multinationals of watering 
+down EPR 
+Validates regulatory 
+opportunity and 
+urgency 
+National Environmental 
+Act amendment (EPR), 
+as cited in  
+Secondary 
+Policy document 
+EPR to mandate producers 
+for collection, recycling, 
+disposal after consumer use 
+Creates market for 
+auditable recovery 
+data 
+
+
+===== PAGE 7 =====
+Source / Reference 
+Type (Primary 
+/ Secondary) 
+Method Used 
+Key Data Point / Finding 
+Relevance to 
+Problem 
+DataReportal (2025), as 
+cited in , p. 4 
+Secondary 
+Digital statistics 
+29.3M mobile connections 
+(127%); 80.6% smartphone 
+usage; 72% digital literacy; 
+12.4M internet users; 53.6% 
+online penetration 
+Confirms digital 
+readiness for 
+PWA/QR solution 
+ChakraSuthra 
+Trash2Cash model, as 
+cited in , p. 4 
+Secondary 
+Competitor 
+analysis 
+Dedicated fleet; limited to 
+Colombo 02–08, Dehiwala, 
+Maharagama; requires 
+native app; collects personal 
+data 
+Demonstrates gap 
+for zero-fleet, 
+privacy-first 
+solution 
+, p. 3 
+Secondary 
+Cost analysis 
+Waste management costs 
+per tonne exceeded Rs. 
+1,800 as far back as 2013 
+Shows fiscal burden 
+of inaction 
+ 
+ 
+ 
+
+
+===== PAGE 8 =====
+7.  Key Findings, Patterns & Refined Problem Statement 
+7.1 Key Findings / Patterns / Correlations Identified 
+Finding 1: The plastic waste crisis is driven by a missing digital and market infrastructure. 
+Sri Lanka’s recycling rate remains at 4–11% despite high plastic consumption. The absence of chain-of-custody means 
+brands cannot prove recovery, recyclers cannot forecast supply, and collectors cannot optimise routes 
+Finding 2: The informal sector is not the problem it is the solution waiting to be activated. 
+DMMC research identified 34 informal traders who manage most recyclable waste and save the council millions. They are 
+already mobile, equipped, and trusted. Yet they lack digital tools, route optimisation, and transparent pricing 
+Finding 3: EPR regulation creates an urgent, quantifiable market need. 
+The National Environmental Act amendment will mandate producers to prove recovery. Brands like Coca-Cola, Nestlé, and 
+Unilever will require auditable dashboards. No existing platform provides verified chain-of-custody data at scale in Sri 
+Lanka 
+Finding 4: Existing solutions are geographically and economically limited. 
+ChakraSuthra’s Trash2Cash relies on reverse vending machines and a dedicated fleet limited to affluent urban zones. It 
+requires a native app and collects personal data, creating adoption barriers. Cleantech is B2B-only; Viridis is processing-
+only; TrashOut has no logistics (EcoChain Lanka Project Proposal, 2025, p. 4). 
+Finding 5: Digital readiness is high, but privacy and friction remain barriers. 
+Sri Lanka has 29.3 million mobile connections and 80.6% smartphone usage, yet existing apps require phone numbers and 
+personal data. A QR-code-based, zero-download PWA can eliminate these barriers (DataReportal, 2025. 
+Finding 6: Route optimisation can significantly increase collector income. 
+A three-wheeler driver can earn around Rs. 6,000 per day after expenses, far exceeding the minimum government wage of 
+Rs. 2,750. However, random searching consumes fuel. Route optimisation through EcoChain can increase daily yield by 30–
+50%  
+  
+7.2 Validated / Refined Problem Statement 
+Sri Lanka’s plastic waste management system is failing because it lacks digital traceability, efficient collection logistics, and 
+market incentives. Approximately 1.6 million metric tonnes of plastic waste are generated annually, but only 4–11% is 
+recycled; the majority is burned, dumped, or leaked into waterways such as the Kelani River. The informal sector already 
+managing most recyclable waste through 34 traders in DMMC alone remains digitally invisible, economically under-
+optimised, and unable to access fair prices. Households lack convenient, privacy-preserving incentives to sort and schedule 
+pickups. Scrap yards and recyclers operate below capacity due to unpredictable feedstock. Corporate brands face imminent 
+Extended Producer Responsibility (EPR) compliance requirements under the National Environmental Act but cannot access 
+auditable recovery data. Existing solutions (ChakraSuthra, Cleantech, Viridis) are limited to affluent urban zones, require 
+heavy capital expenditure, and collect personal data. The validated problem is therefore: the absence of a decentralised, 
+privacy-preserving, zero-fleet digital marketplace that connects households, informal collectors, scrap yards, and brands 
+creating transparent pricing, route optimisation, and verified chain-of-custody data to unlock EPR compliance and scale 
+recycling across Sri Lanka. 
+7.3 References & Sources 
+Centre for Environmental Justice (CEJ). (2025, October 5). Data presented in Island.lk [Newspaper article] 
+ChakraSuthra. (n.d.). Trash2Cash model.  
+https://www.chakrasuthra.com/ 
+
+
+===== PAGE 9 =====
+Daily Mirror. (2025, December 31). Plastic bag use drops by 50% after free distribution ban. Daily Mirror.  
+https://www.dailymirror.lk/breaking_news/Plastic-bag-use-drops-by-50-after-free-distribution-ban/108-
+271808 
+DataReportal. (2025). Digital 2025: Sri Lanka.  
+https://datareportal.com/reports/digital-2025-sri-lanka 
+Department of Census and Statistics. (2025). Computer literacy statistics 2025.  
+http://www.statistics.gov.lk/ComputerLiteracy/StaticalInformation/2025 
+Government of Sri Lanka. (n.d.). National Environmental Act amendment (EPR). Parliament of Sri Lanka.  
+https://www.parliament.lk/uploads/documents/bills/2026/nea_amendment_bill.pdf 
+International Labour Organization (ILO). (n.d.). Reports on the informal waste sector in Sri Lanka.  
+https://www.ilo.org/colombo 
+Japan Society of Material Cycles and Waste Management. (2024). Analysis of urban-rural disparities in waste 
+collection and waste disposal practices of households: A focus in Sri Lanka. In Proceedings of the 35th 
+Annual Conference of the Japan Society of Material Cycles and Waste Management.  
+https://www.jstage.jst.go.jp/article/jsmcwm/35/0/35_111/_article 
+The Morning. (2026, August 23). Sri Lanka’s waste crisis: Plenty of laws and little enforcement. The Morning.  
+https://www.themorning.lk/articles/Y2Xf8S6fY2pEJ4hOpri8 
+Open University of Sri Lanka. (2025). Keynote address 2: Eco-driven innovations: Advancing plastics, circular 
+economy & climate action for a sustainable future [Conference keynote]. OUSL Repository.  
+http://repository.ou.ac.lk/handle/94ousl/3517 
+Switch-Asia. (n.d.). Innovation and new technologies to promote circular economy in the plastics sector in Sri 
+Lanka: A roadmap.  
+https://www.switch-asia.eu/resource/innovation-and-new-technologies-to-promote-circular-economy-in-
+the-plastics-sector-in-sri-lanka-a-roadmap/ 
+UNDP Sri Lanka. (2025). Government of Sri Lanka facilitates new project through UNDP Sri Lanka and the Coca-
+Cola Foundation for a multi-year project on plastic waste management.  
+https://www.undp.org/sri-lanka/news/government-sri-lanka-facilitates-new-project-through-undp-sri-lanka-
+and-coca-cola-foundation-multi-year-project-plastic-waste-management 
+USAID. (2024). Clean Cities, Blue Ocean (CCBO) Sri Lanka fact sheet.  
+https://www.usaid.gov/sri-lanka/fact-sheets/clean-cities-blue-ocean 
+  
+  
+ 
+ 
+
+
+===== PAGE 10 =====
+8.  Evaluation Rubric (For Reference) 
+This rubric is used by judges to evaluate every team's Problem Validation submission, regardless of SDG domain 
+or problem statement chosen. All criteria are assessed relative to what was genuinely feasible for your specific 
+problem   a team that could not access the field is not penalized for that; it is judged on how well it validated the 
+problem using the methods realistically available to it. 
+Criterion 
+What Judges Look For 
+Points 
+1. Problem Understanding 
+& Context 
+Clarity on what the problem is, who it affects, 
+scale/scope, and why it matters within its SDG 
+domain. 
+15 
+2. Root Cause Analysis 
+Depth of analysis   moves beyond symptoms to 
+underlying causes and systemic factors (e.g. 5-
+Whys, fishbone, causal mapping). 
+15 
+3. Evidence Quality & 
+Credibility 
+Reliability, currency, and credibility of sources 
+used; triangulation across multiple sources where 
+possible. 
+20 
+4. Stakeholder 
+Representation 
+Extent to which the voices/needs of affected people 
+are captured   directly or through credible proxies 
+(experts, NGOs, published testimonies). 
+15 
+5. Methodology Fit & 
+Rigor 
+How well the chosen validation methods fit the real-
+world constraints of the problem, and how 
+rigorously they were applied and documented. 
+15 
+6. Insights & Pattern 
+Recognition 
+Ability to identify patterns, correlations, or trends in 
+the evidence gathered, and connect them back to 
+the root cause. 
+10 
+7. Clarity of Validated 
+Problem Statement 
+The refined problem statement is specific, 
+evidence-backed, and clearly framed for solution 
+design. 
+10 
+TOTAL 
+100 
+ 
+Fairness principle: No SDG domain or problem statement is inherently easier or harder to score well on. 
+Field-based and desk/secondary-research-based validation are scored on equal footing when each is 
+applied with comparable rigor, credibility, and depth. 
+ 
+9.  Team Declaration 
+We declare that the information and evidence presented in this submission is accurate to the best of our 
+knowledge and was gathered by our team. 
+ 
+Team Lead Signature 
+ Shanaya Mahendran 
+Date 
+ 09th October 2026 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 11 =====
+ 
+
+
+===== PAGE 12 =====
+IEEE SIGHT SDG Sprints 2026 · Problem Validation Submission 
+Page 12 of 12 
+ 

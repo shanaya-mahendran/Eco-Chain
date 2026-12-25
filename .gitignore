@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.sqlite3
+.env
+.env.local
+.DS_Store
+keys/
+*.log
+
+# Freebuff Desktop tooling state
+.freebuff/

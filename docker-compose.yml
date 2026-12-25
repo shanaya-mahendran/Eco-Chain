@@ -1,0 +1,126 @@
+name: ecochain
+
+x-api-env: &api-env
+  APP_ENV: development
+  DATABASE_URL: postgresql+psycopg://eco_api:${API_ROLE_PASSWORD:?set API_ROLE_PASSWORD in .env}@db:5432/${POSTGRES_DB:-eco}
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+  JWT_TTL_MINUTES: ${JWT_TTL_MINUTES:-60}
+  QR_PRIVATE_KEY: ${QR_PRIVATE_KEY:-}
+  REPORT_HASH_SECRET: ${REPORT_HASH_SECRET:-change-me-report-hash}
+  OSRM_URL: ${OSRM_URL:-http://osrm:5000}
+  OSRM_TIMEOUT_SECONDS: ${OSRM_TIMEOUT_SECONDS:-3}
+  SUPABASE_URL: ${SUPABASE_URL:-}
+  SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+  VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+  VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+  VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:dev@example.invalid}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001,http://localhost:3002}
+  SEED_DEMO: ${SEED_DEMO:-true}
+  WORKER_INTERVAL_SECONDS: ${WORKER_INTERVAL_SECONDS:-15}
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-eco_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-eco}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eco_owner} -d ${POSTGRES_DB:-eco}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    image: postgis/postgis:16-3.4
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-eco_owner}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:-eco}
+      API_ROLE_PASSWORD: ${API_ROLE_PASSWORD:?set API_ROLE_PASSWORD in .env}
+    volumes:
+      - ./db/migrations:/migrations:ro
+      - ./infra/migrate.sh:/migrate.sh:ro
+    entrypoint: ["bash", "/migrate.sh"]
+    restart: "no"
+
+  osrm:
+    build: ./infra/osrm
+    profiles: ["osrm"]
+    ports:
+      - "5000:5000"
+
+  api:
+    build: ./services/api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment: *api-env
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment: *api-env
+    command: ["python", "services/worker/worker.py"]
+
+  household:
+    build:
+      context: .
+      dockerfile: apps/household/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+  collector:
+    build:
+      context: .
+      dockerfile: apps/collector/Dockerfile
+    ports:
+      - "3001:80"
+    depends_on:
+      - api
+
+  portal:
+    build:
+      context: .
+      dockerfile: apps/portal/Dockerfile
+    ports:
+      - "3002:80"
+    depends_on:
+      - api
+
+  landing:
+    build:
+      context: .
+      dockerfile: apps/landing/Dockerfile
+      args:
+        NEXT_PUBLIC_HOUSEHOLD_URL: ${NEXT_PUBLIC_HOUSEHOLD_URL:-http://localhost:3000}
+        NEXT_PUBLIC_COLLECTOR_URL: ${NEXT_PUBLIC_COLLECTOR_URL:-http://localhost:3001}
+        NEXT_PUBLIC_PORTAL_URL: ${NEXT_PUBLIC_PORTAL_URL:-http://localhost:3002}
+    ports:
+      - "3003:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

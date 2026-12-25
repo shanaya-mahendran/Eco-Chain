@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "709147b5-ed2a-4448-a23f-d98e09d598ea",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\01-household-interface.architecture.json",
+  "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\01-household-interface.html",
+  "specification": {
+    "sha256": "9f23b893dee0b8f16729e7e680d90cd708ef2a12948ef49d9fb627cb055cccb6",
+    "bytes": 2631
+  },
+  "artifact": {
+    "sha256": "02922bf440b1297177964316307dc3996c006d2d11248e3c85ef9471773f1858",
+    "bytes": 838758
+  }
+}

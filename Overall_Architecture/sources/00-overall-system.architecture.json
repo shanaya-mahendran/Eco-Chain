@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain Lanka — Overall System",
+    "output": "diagrams/00-overall-system.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "household", "type": "external", "label": "Households", "sublabel": "QR / PIN identity · no phone", "pos": [20, 320], "size": [140, 66] },
+    { "id": "hpwa", "type": "frontend", "label": "Household PWA", "sublabel": "Next.js · < 1 MB", "pos": [270, 320], "size": [150, 66] },
+    { "id": "api", "type": "backend", "label": "Core Engine", "sublabel": "FastAPI · verification · ledger", "pos": [530, 310], "size": [190, 84] },
+    { "id": "cpwa", "type": "frontend", "label": "Collector PWA", "sublabel": "offline-first · < 2 MB", "pos": [830, 320], "size": [160, 66] },
+    { "id": "collectors", "type": "external", "label": "Collectors", "sublabel": "existing informal network", "pos": [1060, 320], "size": [140, 66] },
+    { "id": "yards", "type": "external", "label": "Scrap Yards / Recyclers", "sublabel": "daily spot prices", "pos": [850, 110], "size": [180, 66] },
+    { "id": "auth", "type": "security", "label": "Supabase Auth + RLS", "sublabel": "house QR ID · collector login", "pos": [140, 540], "size": [190, 70] },
+    { "id": "db", "type": "database", "label": "PostgreSQL + PostGIS", "sublabel": "Supabase · GiST indexes", "pos": [450, 540], "size": [190, 70] },
+    { "id": "maps", "type": "cloud", "label": "Routing Plane", "sublabel": "OSM · Leaflet · OSRM", "pos": [700, 540], "size": [180, 70] },
+    { "id": "brands", "type": "external", "label": "Brands & Municipalities", "sublabel": "buy verified EPR data", "pos": [1060, 660], "size": [150, 70] }
+  ],
+  "connections": [
+    { "id": "household-opens-pwa", "from": "household", "to": "hpwa", "label": "QR / PIN" },
+    { "id": "hpwa-logs", "from": "hpwa", "to": "api", "label": "logs waste" },
+    { "id": "api-notifies", "from": "api", "to": "cpwa", "label": "push · prices" },
+    { "id": "cpwa-carries", "from": "cpwa", "to": "collectors" },
+    { "id": "yards-prices", "from": "yards", "to": "api", "label": "daily spot prices", "fromSide": "bottom", "toSide": "top", "via": [[940, 250], [625, 250]] },
+    { "id": "auth-db", "from": "auth", "to": "db", "label": "RLS + sessions" },
+    { "id": "cpwa-maps", "from": "cpwa", "to": "maps", "label": "route zones" },
+    { "id": "api-ledger", "from": "api", "to": "db", "label": "ledger + custody", "labelDy": -30 },
+    { "id": "db-spatial", "from": "db", "to": "api", "label": "spatial queries", "labelDy": 30 },
+    { "id": "db-epr", "from": "db", "to": "brands", "label": "anonymized EPR data", "fromSide": "bottom", "toSide": "top", "via": [[545, 640], [1135, 640]] }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Four-sided marketplace", "items": ["Households log waste by QR/PIN and earn points", "Collectors verify pickups and sell on", "Scrap yards broadcast daily spot prices", "Brands and municipalities buy verified recovery data"] },
+    { "dot": "emerald", "title": "Zero fleet · zero hardware", "items": ["Activates Sri Lanka's existing informal collectors — no logistics fleet", "Visual verification plus QR/PIN replaces scales and sensors", "Free-tier stack: Supabase, OSM, OSRM, WebSocket push"] },
+    { "dot": "rose", "title": "Trust and privacy", "items": ["No household phone numbers — random UUID QR identity only", "One-time QR/PIN expires in 15 minutes", "GPS-stamped verification with random auditor spot-checks", "Row-level security and encryption at rest"] },
+    { "dot": "amber", "title": "Points redemption", "items": ["500 points generate a 5-digit voucher in the household PWA", "Partner stores redeem the code; platform reimburses monthly", "See diagram 06 for the retail partnership system"] }
+  ]
+}

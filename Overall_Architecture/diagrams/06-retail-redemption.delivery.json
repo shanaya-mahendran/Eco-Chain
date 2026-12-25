@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5d4e2672-4a75-42ed-814f-44c8ac7a2bc8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\06-retail-redemption.architecture.json",
+  "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\06-retail-redemption.html",
+  "specification": {
+    "sha256": "9668e727eaf96b58e3e50efc64b0e03f5d677dc750198932cd35daeadcf127f6",
+    "bytes": 2371
+  },
+  "artifact": {
+    "sha256": "30d40092a2df6e4290eb3f036283d3246fa1cd4cffa44132a18f6a6930fa8bb7",
+    "bytes": 837612
+  }
+}

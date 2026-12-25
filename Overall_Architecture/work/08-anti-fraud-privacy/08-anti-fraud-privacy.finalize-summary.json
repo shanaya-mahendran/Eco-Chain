@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\08-anti-fraud-privacy.architecture.json",
+    "sha256": "afd96950378d1068b3155cd9fc1a27a03808c8e219ba24498fc0bc6224ff7864",
+    "bytes": 2848
+  },
+  "artifact": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\08-anti-fraud-privacy.html",
+    "sha256": "668b40e510585ec9dcebb6ef4c4ab33e7ae7b282d3628a964d1cc5249b7c9e43",
+    "bytes": 841568
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\08-anti-fraud-privacy\\08-anti-fraud-privacy.finalize.json",
+    "summaryReceipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\08-anti-fraud-privacy\\08-anti-fraud-privacy.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\08-anti-fraud-privacy\\08-anti-fraud-privacy.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-27T19:55:12.164Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 19446,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

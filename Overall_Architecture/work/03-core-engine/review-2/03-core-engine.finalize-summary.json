@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\03-core-engine.architecture.json",
+    "sha256": "2ae0cabfe95c251f9e322e117e040a2eac81c8058aa8080bd0c3f93f10c32c24",
+    "bytes": 3746
+  },
+  "artifact": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\03-core-engine.html",
+    "sha256": "041901534b074d1ead745b3813a79b6e3b725d9924b9e7f852ba3ed957e51f14",
+    "bytes": 850914
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "delivery/provenance-recovery-required",
+      "severity": "error",
+      "message": "Failed-delivery provenance could not be rolled back safely.",
+      "subject": {
+        "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\03-core-engine.html",
+        "provenance": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\03-core-engine.delivery.json"
+      },
+      "evidence": {
+        "reason": "The delivery provenance target identity could not be determined safely.",
+        "recoveryRequired": true,
+        "recoveryDirectory": "\\\\?\\C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\.archify-provenance-DdQCeg",
+        "recoveryFiles": [
+          {
+            "label": "preserved delivery provenance backup entry",
+            "path": "\\\\?\\C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\.archify-provenance-DdQCeg\\.previous-provenance",
+            "target": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\03-core-engine.delivery.json",
+            "verifiedPrevious": true
+          }
+        ],
+        "rollbackErrors": [
+          "previous provenance restore failed (EPERM: operation not permitted, link 'C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\.archify-provenance-DdQCeg\\.previous-provenance' -> 'C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\03-core-engine.delivery.json')"
+        ]
+      },
+      "supportedFixes": [
+        "leave the delivery lock and journal untouched, inspect the retained recovery files, then recover serially"
+      ]
+    },
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "Label \"SQL writes\" overlaps component \"reqApi\" — adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [58, 500, 58, 14]\n  component \"reqApi\" rect: [40, 100, 220, 420]\n  Suggested fix: set labelAt [87, 534] or set labelDy 24 (below); or set labelAt [87, 92] or set labelDy -418 (above)",
+      "subject": {
+        "diagramType": "architecture"
+      }
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 2,
+    "shown": 2,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\03-core-engine\\review-2\\03-core-engine.finalize.json",
+    "summaryReceipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\03-core-engine\\review-2\\03-core-engine.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-27T19:55:12.164Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 792,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\03-core-engine.architecture.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

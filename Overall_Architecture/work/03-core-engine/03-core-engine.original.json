@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain — Core Engine System",
+    "output": "diagrams/03-core-engine.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "reqApi", "type": "backend", "label": "Request & Verification API", "sublabel": "pickup CRUD · dual confirmation", "pos": [40, 230], "size": [220, 130] },
+    { "id": "db", "type": "database", "label": "PostgreSQL + PostGIS", "sublabel": "households · transactions · daily_prices", "pos": [40, 470], "size": [250, 80] },
+    { "id": "qrSvc", "type": "backend", "label": "QR / PIN Service", "sublabel": "one-time codes · 15-min expiry", "pos": [390, 20], "size": [220, 64] },
+    { "id": "spatial", "type": "backend", "label": "Spatial Clustering", "sublabel": "nearby + k-means route zones", "pos": [390, 110], "size": [220, 64] },
+    { "id": "ws", "type": "messagebus", "label": "WebSocket Push", "sublabel": "nearest active collector", "pos": [390, 200], "size": [220, 64] },
+    { "id": "pricing", "type": "backend", "label": "Dynamic Pricing", "sublabel": "best yard price in radius", "pos": [390, 290], "size": [220, 64] },
+    { "id": "ledger", "type": "backend", "label": "Points Ledger", "sublabel": "balance per QR code ID", "pos": [390, 380], "size": [220, 64] },
+    { "id": "custody", "type": "backend", "label": "Chain of Custody", "sublabel": "GPS-stamped trace point", "pos": [390, 470], "size": [220, 64] },
+    { "id": "epr", "type": "backend", "label": "EPR Aggregator", "sublabel": "anonymized recovery data", "pos": [390, 560], "size": [220, 64] },
+    { "id": "collectors", "type": "external", "label": "Collectors", "sublabel": "via offline PWA", "pos": [900, 190], "size": [180, 70] },
+    { "id": "brands", "type": "external", "label": "Brands & Municipalities", "sublabel": "EPR + civic buyers", "pos": [900, 560], "size": [180, 70] }
+  ],
+  "connections": [
+    { "id": "issue", "from": "reqApi", "to": "qrSvc", "label": "issue" },
+    { "id": "cluster", "from": "reqApi", "to": "spatial", "label": "cluster" },
+    { "id": "notify", "from": "reqApi", "to": "ws", "label": "notify" },
+    { "id": "bids", "from": "reqApi", "to": "pricing", "label": "bids" },
+    { "id": "credit", "from": "reqApi", "to": "ledger", "label": "credit" },
+    { "id": "trace", "from": "reqApi", "to": "custody", "label": "trace" },
+    { "id": "aggregate", "from": "reqApi", "to": "epr", "label": "aggregate" },
+    { "id": "sql-writes", "from": "reqApi", "to": "db", "label": "SQL writes", "labelDx": -70 },
+    { "id": "spatial-reads", "from": "db", "to": "reqApi", "label": "reads", "labelDx": 70 },
+    { "id": "push-collector", "from": "ws", "to": "collectors", "label": "pickup push" },
+    { "id": "epr-out", "from": "epr", "to": "brands", "label": "anonymized reports" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Verification protocol", "items": ["One-time QR/PIN expires in 15 minutes", "One pickup request per household per day", "No collector double-verification within 24 hours", "GPS stamp captured at scan time"] },
+    { "dot": "emerald", "title": "Spatial core", "items": ["PostGIS radius search with GiST indexes and bounding-box pre-filtering", "k-means groups nearby pickups into three route zones", "daily_prices answered with PostGIS distance"] },
+    { "dot": "amber", "title": "Ledger and custody", "items": ["Points credited to the household QR code ID", "Every verified pickup writes a spatial chain-of-custody point", "Anonymized transactions aggregate into EPR analytics"] },
+    { "dot": "rose", "title": "Core tables", "items": ["households (UUID QR only, no phone number)", "collectors · transactions with gps_lat/gps_lng", "scrap_yards · daily_prices"] }
+  ]
+}

@@ -1,0 +1,1199 @@
+
+===== PAGE 1 =====
+Project Proposal 
+EcoChain Lanka: Decentralized Peer-to-Peer Smart Waste Collection & Recycling Network 
+A QR-Code-Based, Zero-Fleet, Dynamic-Pricing Platform That Leverages Sri Lanka's Existing 
+Informal Collector Network 
+ 
+Executive Summary 
+EcoChain Lanka is a full-stack digital marketplace that transforms Sri Lanka's fragmented informal waste 
+collection system into an organized, traceable, and monetizable recycling supply chain—without building 
+a single logistics vehicle or hiring a single collector. 
+Unlike centralized corporate recycling models such as ChakraSuthra's Trash2Cash, which employ 
+dedicated fleets and fixed schedules limited to affluent urban zones, EcoChain Lanka operates as an 
+open peer-to-peer matchmaking layer. It activates the thousands of independent informal waste collectors 
+already operating on every street in Sri Lanka. The platform connects households to nearby independent 
+collectors through a privacy-preserving QR code and lightweight web app, provides route-optimized PWA 
+tools to collectors, and enables hyper-local scrap yards to broadcast daily spot prices—creating a 
+transparent, competitive free market for recyclables. 
+Privacy and Security First: The platform does not rely on WhatsApp or any third-party messaging 
+service. Households are never required to share phone numbers. All household interactions use a unique 
+QR code identifier and a lightweight Progressive Web App (PWA) that can be accessed from any 
+browser. This eliminates the risk of phone number leaks and keeps user data under the platform's direct 
+control. 
+Target SDGs: SDG 11 (Sustainable Cities and Communities), SDG 12 (Responsible Consumption and 
+Production), SDG 8 (Decent Work and Economic Growth), SDG 13 (Climate Action) 
+
+
+===== PAGE 2 =====
+Key Innovation: Zero fleet cost. Zero hardware cost. Zero phone number collection. The product is not 
+points for plastic—it is a localized waste logistics and compliance tracking system. 
+ 
+Part 1: Problem Statement & Market Context 
+1.1 The Crisis 
+Sri Lanka generates approximately 1.6 million metric tonnes of plastic waste annually. About 250,000 
+tonnes of plastic enter the waste stream each year, yet only around 11% of plastic in mixed waste is 
+actually recycled. More conservative estimates place the recycling rate at just 4%, with the majority 
+burned, dumped in landfills, or leaked into waterways. The Kelani River alone releases more than 6,000 
+metric tonnes of plastic into the sea each year. 
+A 2017 material flow analysis warned that plastic consumption in Sri Lanka was growing by about 16% 
+annually, with recycling efficiency at only 3% and collection efficiency around one-third. Those projections 
+have become lived reality. 
+1.2 Root Causes 
+Root Cause 
+Impact 
+No Digital Tracking 
+Zero chain-of-custody from household to recycler 
+Inefficient Collection 
+Collectors wander randomly; low yield per kilometer 
+Supply Chain Chaos 
+Recyclers operate below capacity due to unpredictable feedstock 
+EPR Compliance Gap 
+Brands cannot prove recovery rates to regulators 
+Household Friction 
+No incentive or easy mechanism to sort and schedule pickups 
+Geographic Limitation 
+Corporate collection services confined to affluent urban zones 
+Privacy Concerns 
+Existing apps require phone numbers and personal data, discouraging adoption 
+1.3 The Regulatory Opportunity 
+
+
+===== PAGE 3 =====
+Sri Lanka is currently amending the National Environmental Act to formally integrate Extended Producer 
+Responsibility (EPR). Under EPR, producers are mandated not just for manufacturing, but also for the 
+collection, recycling, and disposal of their products after consumer use. 
+This regulatory shift creates an urgent, quantifiable market need. Brands like Coca-Cola, Nestlé, and 
+Unilever will require auditable proof of recovery to demonstrate compliance. The Centre for 
+Environmental Justice has explicitly called for EPR implementation without delay, stating that 
+multinational corporations are trying to water down EPR by calling it consumer responsibility. Government 
+estimates show waste management costs per tonne exceeded Rs. 1,800 as far back as 2013—far higher 
+today. 
+Market Gap: No existing platform provides verified, auditable chain-of-custody data at scale for EPR 
+compliance in Sri Lanka, while also respecting user privacy. 
+1.4 The Informal Sector: An Underutilized Asset 
+Sri Lanka's informal waste sector is not a problem to be solved—it is the solution waiting to be activated. 
+Research conducted with the Dehiwala-Mt. Lavinia Municipal Council (DMMC) identified 34 informal solid 
+waste traders in DMMC wards alone. They manage most of the recyclable waste generated in the 
+municipality. An executive official stated: "If not for them, the DMMC would have to spend additional funds 
+to manage recyclable waste. When we think about the salaries, vehicle maintenance and fuel costs, they 
+are actually saving millions for us each month." 
+An elected member added: "They manage almost all of the recyclable waste. To be honest we can't even 
+think of providing services of the same level. They have a wide service network, a good fleet of vehicles 
+to collect waste, they pay the residents and buy their waste. They are very versatile. If they stop waste 
+collection, not just the DMMC, but all the councils will face a huge issue." 
+The Central Environmental Authority (CEA) maintains a registry of licensed recyclable material collectors 
+across the island, covering materials including PET, HDPE, LDPE, PP, PVC, PS, ABS, iron, aluminium, 
+copper, brass, tin, paper, glass, and coconut shells. This existing network—already mobile, already 
+
+
+===== PAGE 4 =====
+equipped with vehicles, already trusted in communities—is the foundation upon which EcoChain Lanka is 
+built. 
+1.5 Digital Readiness 
+Sri Lanka is digitally ready for a mobile-first solution: 
+Indicator 
+Value 
+Cellular mobile connections 
+29.3 million (127% of population) 
+Smartphone usage 
+80.6% of devices in 2025 
+Digital literacy 
+72% 
+Internet users 
+12.4 million 
+Online penetration 
+53.6% 
+While smartphone penetration is high, the platform is designed to also work without a smartphone for 
+households through static QR code stickers and community kiosks. 
+ 
+Part 2: Competitive Landscape & Differentiation 
+2.1 Existing Solutions in Sri Lanka 
+Player 
+Model 
+Limitations 
+ChakraSuthra 
+Trash2Cash 
+Reverse vending machines at Keells 
+supermarkets plus app-based home pickup 
+service 
+Dedicated logistics fleet; limited to Colombo 02-08, 
+Dehiwala, Maharagama; requires smartphone app; 
+collects personal data 
+Cleantech 
+Commercial recycling operations in 
+Wattala 
+B2B focus; no household interface; relies on informal 
+sector for feedstock 
+Viridis (Pvt) Ltd 
+Plastic recycling in Homagama 
+Processing only; no collection network 
+TrashOut (Global) 
+Community reporting of illegal dumps 
+No collection logistics; no incentive mechanism 
+ChakraSuthra's Model in Detail: 
+
+
+===== PAGE 5 =====
+ChakraSuthra's Trash2Cash is Sri Lanka's first incentivized smart recycling platform, launched in 
+collaboration with Keells Supermarkets. The system operates through standalone reverse-vending 
+machines placed in supermarket car parks. Consumers deposit plastic bottles, aluminium cans, and tetra 
+paks in exchange for Rs. 1 per piece, redeemable against their supermarket bill. The company has also 
+launched a Home & Business pickup service in select Colombo suburbs. 
+Why This Model Cannot Scale Nationally: 
+• 
+Dedicated fleet cost: ChakraSuthra employs its own logistics team and vehicles, limiting 
+service to high-density, affluent urban zones where per-pickup economics work. 
+• 
+Hardware dependency: Reverse-vending machines require capital investment, 
+maintenance, and physical space at partner locations. 
+• 
+App download friction: Households must download a native app and create accounts to 
+access the home pickup service. 
+• 
+Geographic confinement: The service footprint is limited to specific urban zones because 
+managing a separate fleet is expensive. 
+• 
+Privacy concerns: Users must provide phone numbers and personal details. 
+2.2 EcoChain Lanka's Three Core Differentiators 
+Differentiator 1: Integrate with the Existing Informal Network (Zero Fleet Cost) 
+The Innovation: Do not build a logistics company; build a matchmaking layer. 
+EcoChain Lanka allows independent local collectors who already roam neighborhoods on three-wheelers, 
+bicycles, or pushcarts to register on the platform. When a household logs bags, the closest independent 
+collector receives a notification to scoop it up during their regular rounds. This scales geography instantly 
+without corporate overhead. 
+Why It Works: 
+• 
+Zero fleet capital expenditure. 
+• 
+Collectors already have vehicles, routes, and community trust. 
+
+
+===== PAGE 6 =====
+• 
+Instant geographic coverage wherever collectors already operate. 
+• 
+Collector income increases through optimized routing and higher yield per kilometer. 
+Quantified Impact: A three-wheeler driver in Sri Lanka can earn around Rs. 6,000 per day after 
+expenses, far exceeding the minimum government wage of Rs. 2,750. However, a significant portion of 
+this income is consumed by fuel costs from random searching. Route optimization through EcoChain can 
+increase daily yield by 30–50% by reducing dead kilometers. 
+Differentiator 2: Zero-Friction, Privacy-Preserving Household Access via QR Code and PWA 
+The Innovation: Do not force users to download a heavy native app, create complex accounts, or share 
+phone numbers. 
+EcoChain Lanka provides a lightweight Progressive Web App (PWA) that runs in any browser. 
+Households can access it via a simple link. To log waste, they simply scan their unique QR code sticker 
+(or enter their QR code ID) and select preset icons for waste type and quantity. No phone number, no 
+email, no personal data required. The system generates a one-time QR code or PIN that the collector 
+scans or enters to verify the pickup. 
+For households without smartphones, a static QR code sticker can be placed on recyclable bags. The 
+collector scans the sticker during scheduled rounds, and points are credited to the household's QR code 
+ID. The household can check their balance and redeem points at partner stores or community kiosks 
+using their QR code ID. 
+Technical Implementation: 
+• 
+Household PWA: Built with Next.js, under 1MB, works offline for logging (syncs later). 
+• 
+QR Code System: Each household receives a unique QR code sticker upon registration. 
+The QR code encodes only a random UUID, no personal information. 
+• 
+One-Time QR/PIN: When a household logs waste via the PWA, the system generates a 
+one-time QR code (or 4-digit PIN) displayed on screen. The collector scans or enters it to 
+confirm pickup. 
+• 
+No phone numbers, no emails, no personal identifiers stored for households. 
+
+
+===== PAGE 7 =====
+• 
+SMS or WhatsApp are not used at any point. 
+Market Advantage: This eliminates the two largest barriers to household adoption—app download 
+friction and privacy concerns. It also ensures the platform is fully compliant with data protection principles. 
+Differentiator 3: Hyper-Local Scrap Yard B2B Bidding (Dynamic Pricing) 
+The Innovation: Instead of fixing reward points arbitrarily, let local scrap yards broadcast daily spot 
+prices for materials. 
+How It Works: 
+• 
+Scrap yards post daily prices. Example: "Today's PET price: Rs. 45/kg. HDPE: Rs. 38/kg." 
+• 
+Collectors view real-time prices on their PWA dashboard. 
+• 
+Collectors can choose which yard to sell to, maximizing their payout. 
+• 
+Platform takes a 2–5% brokerage commission on transactions. 
+Market Impact: 
+• 
+Creates transparent, competitive pricing, replacing opaque informal negotiations. 
+• 
+Drives higher volumes to recyclers who pay competitive rates. 
+• 
+Provides data on regional price variations for market intelligence. 
+• 
+Enables collectors to make informed logistics decisions. 
+The CEA maintains a comprehensive registry of licensed collectors and recyclers across Sri Lanka, 
+covering materials from PET to copper to glass, providing a ready database for platform onboarding. 
+ 
+Part 3: Solution Architecture 
+3.1 Core Concept 
+
+
+===== PAGE 8 =====
+EcoChain Lanka is a four-sided platform connecting: 
+• 
+Households: log waste via a privacy-preserving PWA using QR codes, earn points. 
+• 
+Collectors: receive optimized routes, verify pickups, view dynamic pricing. 
+• 
+Scrap Yards and Recyclers: broadcast daily prices, purchase pre-sorted material. 
+• 
+Corporate Brands: buy verified EPR compliance data. 
+These four groups interact through the EcoChain Core Engine, which handles spatial clustering, route 
+optimization, points ledger, transaction verification, chain-of-custody tracking, EPR data generation, and 
+dynamic pricing. 
+3.2 Zero-Hardware Verification System 
+Problem: No scales, no sensors, no expensive hardware. 
+Solution: Visual verification plus QR code or PIN confirmation. 
+Volume-Based Units (Household UI) 
+Preset Icon 
+Description 
+Approximate Weight 
+Rice Bag 
+Jumbo bag of flattened PET bottles 
+3 kg 
+10 Bottles 
+Large 1.5L water bottles 
+0.4 kg 
+Grocery Bag 
+Medium bag of rigid plastics 
+1 kg 
+Mixed Bag 
+Assorted recyclables 
+2 kg 
+Dual-Confirmation Protocol 
+1. Household opens the PWA, selects waste type and quantity, and submits a pickup 
+request. 
+2. System generates a one-time QR code (or 4-digit PIN) displayed on the household's 
+screen. 
+3. Collector arrives and visually verifies the waste. 
+4. Collector scans the one-time QR code using the collector PWA, or enters the PIN. 
+5. System triggers three actions: 
+
+
+===== PAGE 9 =====
+o 
+Fixed points credited to household's QR code ID. 
+o 
+Pickup logged in collector's daily tally. 
+o 
+Spatial data point recorded for analytics and chain-of-custody. 
+For households without smartphones, a static QR code sticker is scanned by the collector during 
+scheduled rounds, and points are credited directly. 
+Anti-Fraud Measures: 
+• 
+One-time QR/PIN expires in 15 minutes. 
+• 
+One pickup request per household per day. 
+• 
+Collector cannot verify the same household twice in 24 hours. 
+• 
+Random spot-checks by platform auditors. 
+• 
+GPS-stamped verification using the collector's location at time of scan. 
+3.3 Technical Architecture 
+System Layers 
+Layer 
+Technology 
+Purpose 
+Household Interface 
+Lightweight PWA (Next.js) 
+Zero-download access, QR code logging 
+Collector Interface 
+Lightweight PWA under 2MB 
+Offline-capable routing, dynamic pricing, QR scanning 
+API Layer 
+FastAPI (Python) 
+RESTful services, async processing 
+Database 
+PostgreSQL plus PostGIS 
+Relational and spatial data 
+Routing 
+OpenStreetMap plus OSRM 
+Free tier map services, no API key 
+Hosting 
+Supabase 
+Free-tier backend, 500MB DB, 50K MAU 
+Auth 
+Supabase Auth 
+Username/password for collectors, QR code ID for househol
+QR Code Generation 
+Python qrcode library 
+Server-side generation of unique QR codes 
+QR Code Scanning 
+PWA using BarcodeDetector API 
+In-browser scanning, no native app required 
+Infrastructure Cost Model 
+Component 
+Standard Approach 
+EcoChain Adaptation 
+Cost 
+Verification 
+Portable scales 
+Visual plus QR/PIN 
+$0 
+
+
+===== PAGE 10 =====
+Collector Tech 
+Smartphone plus GPS 
+PWA 
+$0 
+User Onboarding 
+App download 
+PWA or QR sticker 
+$0 
+Maps 
+Google Maps API 
+OpenStreetMap plus OSRM 
+$0 
+Hosting 
+AWS or Cloud 
+Supabase free tier 
+$0 
+Messaging 
+SMS gateway 
+None (PWA notifications) 
+$0 
+Total Infrastructure Cost: Near-zero at launch. 
+Key Technical Components 
+1. Spatial Clustering Algorithm 
+The system uses PostGIS to find nearby pickups within a given radius of a collector. It then applies k-
+means clustering to group pickups into three route zones. PostGIS uses GiST indexes for efficient spatial 
+querying, with bounding box pre-filtering followed by exact geometry calculation for high performance. 
+2. Offline-First Collector PWA 
+• 
+Service Worker caches route data and pricing tables. 
+• 
+IndexedDB stores pending verifications. 
+• 
+Syncs when connectivity is restored. 
+• 
+Works on 2G and 3G connections; total size under 2MB. 
+• 
+QR code scanning works offline using the BarcodeDetector API. 
+3. Dynamic Pricing Engine 
+Scrap yards broadcast daily prices through a simple web form. The platform stores these prices in a 
+daily_prices table. Collectors query the best price within their delivery radius using PostGIS distance 
+calculations. 
+4. Core Database Tables 
+• 
+households: id (UUID), qr_code_id (UUID, unique), location, total_points, created_at. No 
+phone number. 
+
+
+===== PAGE 11 =====
+• 
+collectors: id (UUID), username, password_hash, current_location, daily_pickups, 
+is_active. 
+• 
+transactions: id, household_id, collector_id, waste_type, units, points_awarded, 
+qr_verified, gps_lat, gps_lng, created_at. 
+• 
+scrap_yards: id, name, contact_person, location, materials_accepted. 
+• 
+daily_prices: id, scrap_yard_id, material_type, price_per_kg, effective_date. 
+3.4 Data Flow 
+The household opens the PWA, logs waste, and receives a one-time QR code. The PWA sends the 
+request to the FastAPI backend. The backend writes a pickup request to PostgreSQL with PostGIS 
+location data. A WebSocket push notifies the nearest active collector's PWA. The collector verifies the 
+pickup by scanning the QR code. The backend writes a transaction record, credits household points, and 
+updates the collector's daily tally. The EPR analytics dashboard aggregates anonymized transaction data 
+for corporate clients. The dynamic pricing engine receives scrap yard bids and displays them on the 
+collector dashboard. 
+ 
+Part 4: Business Model 
+4.1 The Real Product 
+What users see: Points for plastic. 
+What the platform actually sells: Verified waste recovery data and logistics coordination. 
+4.2 Revenue Streams 
+Stream 1: EPR Compliance Data Sales (Primary) 
+
+
+===== PAGE 12 =====
+Aspect 
+Detail 
+Buyer 
+Nestlé, Unilever, Coca-Cola, local beverage makers 
+Need 
+Prove recovery of a percentage of plastic put into market 
+Product 
+Auditable dashboards, for example "10,000 PET bags recovered in Colombo, Q1 2025" 
+Pricing 
+$0.50–$2.00 per verified transaction record 
+Market Trigger 
+National Environmental Act amendment formalizing EPR 
+Market Size 
+Sri Lanka EPR market estimated at $5–10M annually 
+Stream 2: Recycler Brokerage Fees 
+Aspect 
+Detail 
+Buyer 
+Scrap yards, material recovery facilities 
+Need 
+Predictable, pre-sorted feedstock 
+Product 
+Guaranteed supply routing plus dynamic pricing 
+Pricing 
+2–5% commission per kg delivered 
+Value Proposition 
+Reduce idle capacity from 40% to under 10% 
+Stream 3: Retail Partnership Points Funding 
+Aspect 
+Detail 
+Partner 
+Supermarkets such as Cargills, Keells, Arpico, and local shops 
+Need 
+Foot traffic and customer loyalty 
+Model 
+Partner funds points; platform drives redemption visits 
+Pricing 
+LKR 100–500 per redeemed voucher 
+Stream 4: Municipal Data Services 
+Aspect 
+Detail 
+Buyer 
+Local councils, CEA 
+Product 
+Dump heatmaps, illegal burning alerts, collection gap analysis 
+Pricing 
+Annual subscription of LKR 500K–2M 
+4.3 Unit Economics (Illustrative) 
+Per verified pickup of one rice bag of PET, approximately 3 kg: 
+
+
+===== PAGE 13 =====
+Item 
+Amount 
+Revenue: EPR Data Sale 
+$0.75 
+Revenue: Recycler Commission 
+$0.15 (3% of about $5 scrap value) 
+Total Revenue 
+$0.90 
+Cost: Points to Household 
+$0.17 (50 points, about LKR 50) 
+Cost: Platform Operations 
+$0.10 
+Total Cost 
+$0.27 
+Net Margin per Pickup 
+$0.63 (70%) 
+At 10,000 pickups per month 
+$6,300 per month net 
+4.4 Value Proposition by Stakeholder 
+Stakeholder 
+Pain Point 
+EcoChain Solution 
+Value Delivered 
+Household 
+No incentive to sort, 
+privacy concerns 
+Points to grocery discounts via 
+PWA, no phone number required 
+Tangible rewards, zero 
+friction, privacy preserved 
+Collector 
+Random searching, 
+low yield 
+Optimized routes plus best-price 
+discovery 
+30–50% higher daily yield 
+Recycler 
+Unpredictable supply 
+Forecasted volumes plus pre-
+sorted feedstock 
+Capacity utilization 
+Brand 
+EPR non-compliance 
+Verified, auditable recovery data 
+Regulatory compliance 
+Municipality 
+No waste visibility 
+Dump heatmaps and gap 
+analysis 
+Evidence-based policy 
+Scrap Yard 
+Opaque pricing 
+Daily spot price broadcasting 
+Competitive material 
+sourcing 
+ 
+Part 5: Technical Implementation 
+5.1 Development Roadmap 
+Phase 1: MVP (Months 1–3) 
+
+
+===== PAGE 14 =====
+Deliverable 
+Technology 
+Scope 
+Household PWA 
+Next.js 
+Log waste via QR code, view points, generate redemption
+code 
+Collector PWA 
+Next.js plus Leaflet 
+View pickups on map, scan QR codes, enter PIN 
+Backend API 
+FastAPI 
+Auth, CRUD, verification, QR generation 
+Database 
+Supabase with PostgreSQL and 
+PostGIS 
+Users, transactions, locations 
+Points Ledger 
+PostgreSQL 
+Basic credit and debit 
+Dynamic Pricing 
+Simple table plus PWA display 
+Scrap yards post prices manually 
+QR Code 
+Stickers 
+Printed 
+Distributed to households 
+MVP Success Metrics: 
+• 
+100 households onboarded. 
+• 
+20 active collectors. 
+• 
+500 verified pickups. 
+• 
+5 retail partners. 
+• 
+3 scrap yards broadcasting prices. 
+Phase 2: Growth (Months 4–9) 
+Feature 
+Description 
+Route Optimization 
+K-means clustering, TSP solver, OSRM integration 
+EPR Dashboard 
+Corporate-facing analytics with export 
+Offline Mode 
+Service workers, background sync 
+Multi-language 
+Sinhala, Tamil, English 
+Auto Price Aggregation 
+Scrap yards auto-post via simple web form 
+Community Kiosks 
+QR code redemption points for non-smartphone users 
+Phase 3: Scale (Months 10–18) 
+Feature 
+Description 
+Recycler Portal 
+Supply forecasting, order management 
+Municipal API 
+Heatmap data access 
+
+
+===== PAGE 15 =====
+Mobile Money Integration 
+Direct payments to collectors 
+Expansion 
+Colombo to Kandy to Galle to Jaffna 
+AI Demand Forecasting 
+Predict material availability by region 
+5.2 Technology Stack Detail 
+Layer 
+Technology 
+Rationale 
+Frontend for 
+Household 
+Next.js PWA 
+Lightweight, browser-based, no app store 
+Frontend for Collector 
+Next.js PWA 
+Offline, under 2MB, QR scanning 
+Backend 
+FastAPI (Python) 
+Async, fast, native PostGIS integration 
+Database 
+PostgreSQL plus PostGIS 
+Spatial queries, ACID compliance, GiST indexing 
+Hosting 
+Supabase 
+Free tier: 500MB DB, 50K MAU, 5GB egress 
+Maps 
+OpenStreetMap plus 
+Leaflet 
+Free, no API limits 
+Routing 
+OSRM 
+Open-source, no API key, self-hostable 
+QR Generation 
+Python qrcode 
+Server-side generation 
+QR Scanning 
+BarcodeDetector API 
+In-browser, no native dependencies 
+Auth 
+Supabase Auth 
+Username/password for collectors, QR code ID for 
+households 
+5.3 Household PWA Flow 
+1. Household opens the PWA link in any browser. 
+2. Enters or scans their unique QR code ID (or logs in if they saved the PWA). 
+3. Selects waste type and quantity using preset icons. 
+4. Submits pickup request. System generates a one-time QR code (or 4-digit PIN) on 
+screen. 
+5. Collector arrives, visually verifies waste, scans the one-time QR code or enters PIN. 
+6. System credits points to household's QR code ID. 
+7. Household can view points balance in the PWA and generate a redemption code for 
+partner stores. 
+
+
+===== PAGE 16 =====
+For households without smartphones, a static QR code sticker is placed on the recyclable bag. The 
+collector scans it during scheduled rounds, and points are credited automatically. 
+5.4 Offline-First Collector PWA 
+Architecture: 
+• 
+Service Worker caches route data, pricing table, and pending verifications. 
+• 
+IndexedDB stores QR scan results, GPS coordinates, and timestamps. 
+• 
+Background sync uploads when connectivity is restored. 
+• 
+QR scanning works offline using the BarcodeDetector API. 
+Performance Targets: 
+• 
+First load under 3 seconds on 3G. 
+• 
+Total size under 2MB. 
+• 
+Works offline for up to 8 hours. 
+• 
+Battery usage under 5% per 4-hour shift. 
+5.5 Security & Privacy 
+Concern 
+Mitigation 
+QR Code Fraud 
+One-time QR/PIN expires in 15 minutes; static QR codes are unique per household 
+Location Privacy 
+Anonymize household locations for analytics 
+Data Ownership 
+Households consent to anonymized data sale; no personal identifiers stored 
+Collector Fraud 
+GPS verification, random audits, photo option 
+Data Breach 
+Encryption at rest, row-level security policies on Supabase 
+Phone Number Leaks 
+No phone numbers collected from households at any point 
+QR Code Loss 
+Households can request a new QR code sticker; old code is deactivated 
+5.6 Scalability Path 
+Phase 
+Infrastructure 
+Capacity 
+
+
+===== PAGE 17 =====
+Phase 1 MVP 
+Supabase Free Tier: 500MB DB, 2GB bandwidth 
+About 5,000 pickups per 
+month 
+Phase 2 
+Growth 
+Supabase Pro: $25 per month, 8GB DB, 250GB egress 
+About 50,000 pickups per 
+month 
+Phase 3 Scale 
+Self-hosted PostgreSQL plus Redis plus read replicas, CDN for 
+PWA assets 
+500,000+ pickups per month 
+ 
+Part 6: Operational Plan 
+6.1 Collector Onboarding 
+Week 1: Recruitment 
+• 
+Partner with local scrap yards for referrals. 
+• 
+Use CEA collector registry for outreach. 
+• 
+Target: 20 collectors in pilot ward. 
+Week 2: Training 
+• 
+Two-hour session covering PWA usage, QR code scanning, PIN verification, and dynamic 
+pricing. 
+• 
+Provide printed quick-reference card in Sinhala and Tamil. 
+• 
+Create a community group for support (physical meetings or a simple web forum). 
+Week 3: Activation 
+• 
+Assign pilot zone. 
+• 
+Daily check-ins for first week. 
+• 
+Track daily income against pre-platform baseline. 
+Ongoing Support 
+
+
+===== PAGE 18 =====
+• 
+Weekly performance feedback. 
+• 
+Monthly best-collector recognition. 
+• 
+In-app help and FAQ. 
+6.2 Household Acquisition 
+Channel 
+Tactic 
+Target 
+Community Groups 
+Temple, church, mosque announcements 
+50 households 
+Retail Partners 
+In-store QR code stickers linking to PWA 
+30 households 
+Social Media 
+Facebook community groups 
+20 households 
+Collector Referrals 
+Collectors distribute QR stickers during rounds 
+Organic growth 
+Municipal Partnership 
+Council endorsement in pilot ward 
+25 households 
+6.3 Partnership Development 
+Partner Type 
+Value Exchange 
+Timeline 
+Scrap Yards 
+Free supply routing plus dynamic pricing platform 
+Month 1 
+Retail Stores 
+Foot traffic for points funding 
+Month 2 
+Corporate Brands 
+EPR data pilot 
+Month 4 
+Municipal Council 
+Pilot endorsement plus data sharing 
+Month 1 
+CEA 
+Collector registry access plus compliance reporting 
+Month 2 
+6.4 Key Performance Indicators 
+KPI 
+Target Year 1 
+Measurement 
+Active Households 
+5,000 
+PWA users or QR code stickers distributed 
+Active Collectors 
+200 
+Weekly active 
+Monthly Pickups 
+25,000 
+Verified transactions 
+Plastic Diverted 
+75 tonnes per month 
+Estimated from units 
+EPR Data Revenue 
+$15,000 per month 
+Contracts signed 
+Collector Income Increase 
++30% 
+Survey comparison 
+Scrap Yard Partners 
+20 
+Active price broadcasters 
+
+
+===== PAGE 19 =====
+Household Retention 
+60% 
+Month-over-month 
+ 
+Part 7: Financial Projections 
+7.1 Startup Costs (Lean Launch) 
+Item 
+Cost LKR 
+Cost USD 
+Development in-house 
+0 
+0 
+Supabase Free Tier 
+0 
+0 
+Domain and SSL 
+5,000 
+$17 
+Marketing Materials 
+25,000 
+$85 
+Legal Terms and Privacy 
+50,000 
+$170 
+Printed QR Code Stickers 
+15,000 
+$50 
+Total Launch Cost 
+95,000 
+$322 
+7.2 Monthly Operating Costs (Year 1) 
+Item 
+Month 1–3 
+Month 4–12 
+Supabase Pro 
+$0 
+$25 
+Part-time Support 
+$0 
+$200 
+Marketing 
+$50 
+$200 
+Total Monthly 
+$50 
+$425 
+7.3 Revenue Projections (Year 1) 
+Month 
+Pickups 
+EPR Revenue 
+Brokerage Retail 
+Total 
+1–3 
+1,500 
+$0 
+$50 
+$0 
+$50 
+4–6 
+7,500 
+$1,500 
+$300 
+$200 
+$2,000 
+7–9 
+15,000 
+$5,000 
+$800 
+$500 
+$6,300 
+10–12 
+25,000 
+$12,000 
+$1,500 
+$1,000 
+$14,500 
+
+
+===== PAGE 20 =====
+Year 1 Total Revenue: Approximately $68,000. 
+**Year 1 Total Costs:** Approximately $5,000. 
+Year 1 Net: Approximately $63,000. 
+7.4 Break-Even Analysis 
+• 
+Break-even point: Month 5, when EPR pilot revenue starts. 
+• 
+Cash runway needed: $3,000 for 6 months of lean operations. 
+• 
+Payback period: Month 6. 
+7.5 Funding Ask 
+Purpose 
+Amount 
+6-month runway 
+$3,000 
+Marketing and materials 
+$1,000 
+Legal and compliance 
+$500 
+Contingency 
+$500 
+Total 
+$5,000 
+ 
+Part 8: Impact & SDG Alignment 
+8.1 Environmental Impact 
+Metric 
+Year 1 Target 
+Year 3 Target 
+Plastic Diverted 
+900 tonnes 
+10,000 tonnes 
+CO2 Avoided 
+1,800 tonnes 
+20,000 tonnes 
+Illegal Dumping Reduced 
+15% in pilot zones 
+40% 
+Recycler Capacity Utilization 
++20% 
++50% 
+
+
+===== PAGE 21 =====
+8.2 Social Impact 
+Metric 
+Year 1 Target 
+Year 3 Target 
+Collector Income Increase 
++30% 
++50% 
+Households Earning Points 
+5,000 
+100,000 
+Women Collectors Engaged 
+20% 
+35% 
+Communities with Service 
+5 wards 
+50 wards 
+8.3 SDG Alignment 
+SDG 
+Target 
+EcoChain Contribution 
+SDG 11 
+11.6: Reduce environmental impact of cities 
+Waste diversion, dump heatmaps 
+SDG 12 
+12.5: Reduce waste generation 
+Increased recycling rate 
+SDG 8 
+8.3: Decent work 
+Formalize informal sector, income increase 
+SDG 13 
+13.2: Climate action 
+Reduced emissions from landfill diversion 
+ 
+Part 9: Risk Analysis & Mitigation 
+Risk 
+Likelihood 
+Impact 
+Mitigation 
+Low household adoption 
+Medium 
+High 
+PWA eliminates download friction; no phone 
+number required; retail incentives 
+Collector resistance to 
+technology 
+Medium 
+High 
+Show immediate income gains; simple 
+PWA; offline capability 
+EPR regulation delays 
+Low 
+High 
+Diversify to municipal contracts and 
+brokerage revenue 
+Data accuracy concerns 
+Medium 
+Medium 
+GPS verification, spot audits, photo option 
+Competition from ChakraSuthra 
+Medium 
+Medium 
+Decentralized model scales where they 
+cannot; privacy-first 
+QR code loss or damage 
+Medium 
+Low 
+Households can request new stickers; old 
+codes deactivated 
+
+
+===== PAGE 22 =====
+Low smartphone penetration 
+among some households 
+Medium 
+Medium 
+Static QR stickers and community kiosks for 
+redemption 
+PIN/QR fraud 
+Medium 
+Low 
+One-time codes, expiry, GPS verification 
+Platform data breach 
+Low 
+High 
+Encryption, row-level security, minimal data 
+collection 
+ 
+Part 10: Team & Governance 
+10.1 Core Team Requirements 
+Role 
+Responsibility 
+Priority 
+Full-Stack Developer 
+Platform development with FastAPI and PWA 
+Critical 
+Operations Manager 
+Collector onboarding and logistics 
+Critical 
+Partnerships Lead 
+Corporate, retail, municipal relationships 
+High 
+Community Liaison 
+Household acquisition and training 
+Medium 
+10.2 Advisory Needs 
+• 
+Waste management expert with CEA connections. 
+• 
+EPR compliance consultant. 
+• 
+Impact investor. 
+• 
+Data privacy consultant. 
+ 
+Part 11: Conclusion & Next Steps 
+11.1 Summary 
+
+
+===== PAGE 23 =====
+EcoChain Lanka transforms Sri Lanka's informal waste collection into a traceable, monetizable supply 
+chain by: 
+1. Zero fleet cost: Leverages existing independent collectors instead of building a corporate 
+logistics fleet. 
+2. Zero friction: QR code and lightweight PWA eliminate app download barriers and phone 
+number collection. 
+3. Zero hardware: Visual verification plus QR/PIN system works without scales or sensors. 
+4. Dynamic pricing: Hyper-local scrap yard bidding creates transparent, competitive material 
+markets. 
+5. EPR monetization: Sells verified recovery data to brands for regulatory compliance. 
+The product is not points for plastic. The product is a localized waste logistics and compliance tracking 
+system. Points are just the hook. 
+11.2 Immediate Next Steps 
+Week 
+Action 
+Owner 
+1 
+Finalize MVP feature scope 
+Tech Lead 
+2 
+Set up Supabase accounts, design QR code system 
+Tech Lead 
+3 
+Build household and collector PWA prototypes 
+Tech Lead 
+4 
+Recruit 5 pilot collectors using CEA registry 
+Ops Manager 
+5 
+Onboard 3 scrap yards for price broadcasting 
+Partnerships 
+6 
+Launch pilot in 1 ward 
+All 
+7–8 
+Iterate based on feedback 
+All 
+9–12 
+Expand to 3 wards, approach brands for EPR pilot 
+Partnerships 
+11.3 Success Criteria (6 Months) 
+• 
+500+ verified pickups. 
+• 
+50+ active collectors. 
+• 
+1,000+ households using PWA or QR stickers. 
+
+
+===== PAGE 24 =====
+• 
+3+ scrap yards broadcasting daily prices. 
+• 
+1 EPR pilot contract signed. 
+• 
+Collector income increase verified at +20%. 
+ 
+Appendices 
+Appendix A: Waste Category Taxonomy 
+Category 
+Examples 
+Points per Unit 
+PET Bottles 
+Water and soda bottles 
+50 per bag 
+HDPE 
+Milk jugs, shampoo bottles 
+40 per bag 
+Rigid Plastics 
+Buckets, toys 
+30 per bag 
+Mixed Plastics 
+Packaging film 
+20 per bag 
+Glass 
+Bottles, jars 
+25 per bag 
+Metal 
+Cans, foil 
+60 per bag 
+Paper and Cardboard 
+News, boxes 
+15 per bag 
+Appendix B: Partner Store Integration Flow 
+1. Household accumulates 500 points. 
+2. Household opens PWA, enters QR code ID, generates a 5-digit voucher code. 
+3. Household shows code at Cargills or Keells checkout. 
+4. Staff enters code in partner portal. 
+5. Discount applied, for example LKR 500 off. 
+6. Platform reimburses partner monthly, funded by EPR and brokerage revenue. 
+
+
+===== PAGE 25 =====
+Appendix C: EPR Data Dashboard Sample 
+The EPR dashboard displays verified recovery totals by material type, geographic distribution by district, 
+chain-of-custody verification rate, and GPS verification percentage. It includes buttons to download an 
+audit report and schedule a review call. 
+Appendix D: Competitive Comparison Matrix 
+Feature 
+ChakraSuthra Trash2Cash 
+EcoChain Lanka 
+Collection Model 
+Dedicated corporate fleet 
+Independent collector network 
+Geographic Scale 
+Colombo suburbs only 
+Anywhere collectors operate 
+Household Interface 
+Native app plus supermarket machine 
+PWA and QR code, no app download 
+Verification 
+Barcode scanning at machine 
+QR code or PIN, no hardware 
+Pricing Model 
+Fixed at Rs. 1 per piece 
+Dynamic scrap yard bidding 
+Collector Tools 
+Not applicable, employed staff 
+Route optimization PWA 
+EPR Data 
+Limited to machine locations 
+Full chain-of-custody 
+Privacy 
+Requires phone number and personal data 
+No phone number, QR code ID only 
+Capital Requirement 
+High, machines and fleet 
+Near-zero 
+Scaling Speed 
+Slow, infrastructure-dependent 
+Instant, network activation 
+ 
+Document Version: 3.0 
+Date: January 2025 
+Prepared For: Potential Investors, Partners, and Stakeholders 
+Contact: Project Team 
+ 
+The product is not points for plastic. The product is a localized waste logistics and compliance tracking 
+system. Points are just the hook. 
+
+
+===== PAGE 26 =====
+This response is AI-generated, for reference only. 
+ 

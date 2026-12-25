@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a336b4c2-04c8-4392-8101-b145d66c0706",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\04-scrap-yard-pricing.architecture.json",
+  "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\04-scrap-yard-pricing.html",
+  "specification": {
+    "sha256": "d6444825bb10019528217dc5934d96dad755a02db7c06fbd3099834da22e67c0",
+    "bytes": 2075
+  },
+  "artifact": {
+    "sha256": "aa0bc8bc9d70b3aff4b037222711bc2a35af0aa6727f495682224bde6feaace9",
+    "bytes": 835110
+  }
+}

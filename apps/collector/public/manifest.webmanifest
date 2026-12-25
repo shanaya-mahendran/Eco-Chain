@@ -1,0 +1,13 @@
+{
+  "name": "EcoChain Collector",
+  "short_name": "EcoCollector",
+  "description": "Pickup offers, route, offline QR verification and earnings for EcoChain collectors.",
+  "start_url": "/home/",
+  "display": "standalone",
+  "background_color": "#FAFBF5",
+  "theme_color": "#0A6043",
+  "lang": "en",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

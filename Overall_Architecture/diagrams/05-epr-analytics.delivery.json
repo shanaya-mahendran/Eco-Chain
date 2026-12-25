@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "330c36d6-5d1e-420a-8b1c-1ef4d88581f5",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\05-epr-analytics.architecture.json",
+  "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\05-epr-analytics.html",
+  "specification": {
+    "sha256": "13a7600fc4399ebc7079bbc48d4f4a458c10e69c1be38ad5d1431e4305acc1fe",
+    "bytes": 2472
+  },
+  "artifact": {
+    "sha256": "4a8475672cdd1c5c8eb0f091a8865c09b54261eaa80dab70d8081afef9f3e2a0",
+    "bytes": 838149
+  }
+}

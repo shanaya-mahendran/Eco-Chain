@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EcoChain — Retail Partnership & Points Redemption",
+    "output": "diagrams/06-retail-redemption.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "household", "type": "external", "label": "Household", "sublabel": "500+ points balance", "pos": [30, 60], "size": [180, 70] },
+    { "id": "pwa", "type": "frontend", "label": "Household PWA", "sublabel": "voucher generator", "pos": [340, 60], "size": [180, 70] },
+    { "id": "voucher", "type": "backend", "label": "Voucher Service", "sublabel": "5-digit codes · single use", "pos": [640, 50], "size": [200, 80] },
+    { "id": "ledger", "type": "database", "label": "Points Ledger", "sublabel": "balance + redemption state", "pos": [640, 320], "size": [200, 70] },
+    { "id": "portal", "type": "frontend", "label": "Partner Portal", "sublabel": "staff enter the code", "pos": [340, 280], "size": [190, 70] },
+    { "id": "staff", "type": "external", "label": "Store Staff", "sublabel": "applies the discount", "pos": [30, 280], "size": [180, 70] }
+  ],
+  "connections": [
+    { "id": "generates", "from": "household", "to": "pwa", "label": "generates voucher" },
+    { "id": "issues", "from": "pwa", "to": "voucher", "label": "code + QR ID" },
+    { "id": "redeems", "from": "voucher", "to": "ledger", "label": "redeem against balance" },
+    { "id": "enters", "from": "staff", "to": "portal", "label": "enters code" },
+    { "id": "validates", "from": "portal", "to": "voucher", "label": "validate code" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Redemption flow", "items": ["Household reaches 500 points and generates a 5-digit voucher", "Store staff enter the code in the partner portal", "The voucher service validates it against the ledger and marks it redeemed", "The discount is applied at the till"] },
+    { "dot": "emerald", "title": "Partner economics", "items": ["Retail partners fund points to drive foot traffic and loyalty", "Platform reimburses the partner monthly from EPR and brokerage revenue", "About LKR 100–500 per redeemed voucher"] },
+    { "dot": "rose", "title": "No personal data at the till", "items": ["The voucher ties to a household QR code ID, never a name or phone number", "Single-use codes prevent replay", "Works at partner chains and community kiosks"] }
+  ]
+}

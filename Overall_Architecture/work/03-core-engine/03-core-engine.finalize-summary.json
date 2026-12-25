@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\03-core-engine.architecture.json",
+    "sha256": "022ab279bb9e1408e14089c3d9f7ea0c390f2ec612707eec93363c2e57cca215",
+    "bytes": 3746
+  },
+  "artifact": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\03-core-engine.html",
+    "sha256": "041901534b074d1ead745b3813a79b6e3b725d9924b9e7f852ba3ed957e51f14",
+    "bytes": 850914
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\03-core-engine\\03-core-engine.finalize.json",
+    "summaryReceipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\03-core-engine\\03-core-engine.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\work\\03-core-engine\\03-core-engine.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-27T19:55:12.164Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 15478,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 2,
+      "routesOverSuggestedBends": 2,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "credit",
+            "from": "reqApi",
+            "to": "ledger",
+            "label": "credit",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "trace",
+            "from": "reqApi",
+            "to": "custody",
+            "label": "trace",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            366,
+            412
+          ],
+          "sharedNode": "reqApi"
+        },
+        {
+          "left": {
+            "id": "credit",
+            "from": "reqApi",
+            "to": "ledger",
+            "label": "credit",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "aggregate",
+            "from": "reqApi",
+            "to": "epr",
+            "label": "aggregate",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "point": [
+            350,
+            412
+          ],
+          "sharedNode": "reqApi"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "sql-writes",
+            "from": "reqApi",
+            "to": "db",
+            "label": "SQL writes",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "bends": 4,
+          "stretch": 1.256
+        },
+        {
+          "relationship": {
+            "id": "spatial-reads",
+            "from": "db",
+            "to": "reqApi",
+            "label": "reads",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 4,
+          "stretch": 2.226
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "reqApi → ledger and reqApi → custody cross next to reqApi: move node ledger or custody so the two reach reqApi from different sides (for example one level with it, one directly above or below it).",
+      "reqApi → ledger and reqApi → epr cross next to reqApi: move node ledger or epr so the two reach reqApi from different sides (for example one level with it, one directly above or below it).",
+      "reqApi → db needs 4 bends: move node reqApi or db so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "db → reqApi needs 4 bends: move node db or reqApi so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

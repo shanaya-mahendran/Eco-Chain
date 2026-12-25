@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "24164afe-185c-43de-a354-ae9343582ab1",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\03-core-engine.architecture.json",
+  "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\03-core-engine.html",
+  "specification": {
+    "sha256": "022ab279bb9e1408e14089c3d9f7ea0c390f2ec612707eec93363c2e57cca215",
+    "bytes": 3746
+  },
+  "artifact": {
+    "sha256": "041901534b074d1ead745b3813a79b6e3b725d9924b9e7f852ba3ed957e51f14",
+    "bytes": 850914
+  }
+}

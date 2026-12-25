@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a336dc29-122d-4772-a0c7-199ae305056f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\sources\\07-hosted-infrastructure.architecture.json",
+  "output": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\SDGs\\Eco Chain\\Overall_Architecture\\diagrams\\07-hosted-infrastructure.html",
+  "specification": {
+    "sha256": "7bda62aa669aadc514ac5a824f6305efa39d915061ac44fbd9631acd9188e206",
+    "bytes": 3043
+  },
+  "artifact": {
+    "sha256": "e779e22c0447b579f850e1ef42abab98a40e3a494df4d89b9d709a855b82e66e",
+    "bytes": 844986
+  }
+}
